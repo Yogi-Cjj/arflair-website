@@ -3,7 +3,7 @@ document.querySelectorAll('[data-gallery-image]').forEach(button=>button.addEven
 const imageViewer=document.querySelector('#product-image-viewer');
 document.querySelector('#open-product-image').addEventListener('click',()=>{const image=imageViewer.querySelector('img');image.src=mainImage.src;image.alt=mainImage.alt;imageViewer.showModal()});
 const productInquiry=document.querySelector('.product-inquiry-form');
-productInquiry.addEventListener('submit',event=>{event.preventDefault();if(!productInquiry.reportValidity())return;const values=new FormData(productInquiry),query=new URLSearchParams();for(const key of ['interest','quantity','size']){const value=String(values.get(key)||'').trim();if(value)query.set(key,value)}location.href='quote.html?'+query.toString()});
+productInquiry.addEventListener('submit',event=>{event.preventDefault();if(!productInquiry.reportValidity())return;const values=new FormData(productInquiry),query=new URLSearchParams();for(const key of ['interest','quantity','size','quote_source']){const value=String(values.get(key)||'').trim();if(value)query.set(key,value)}const destination=new URL(productInquiry.action);destination.search=query.toString();location.href=destination.href});
 const whatsapp=document.querySelector('.product-whatsapp');
 function updateWhatsApp(){
   const data=new FormData(productInquiry);

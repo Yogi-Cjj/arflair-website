@@ -26,7 +26,9 @@
     {quote_source:'epoxy_collection',product_line:'epoxy_resin',path:'/collection-epoxy-resin.html'},
     {quote_source:'epoxy_river_guide',product_line:'epoxy_resin',path:'/journal/river-table-resin-guide.html'},
     {quote_source:'plaster_collection',product_line:'plaster_casting_powder',path:'/collection-resin-casting-powder.html'},
-    {quote_source:'plaster_guide',product_line:'plaster_casting_powder',path:'/journal/wholesale-plaster-casting-powder.html'}
+    {quote_source:'plaster_guide',product_line:'plaster_casting_powder',path:'/journal/wholesale-plaster-casting-powder.html'},
+    {quote_source:'candle_dye_collection',product_line:'candle_dye',path:'/collection-candle-dye.html'},
+    {quote_source:'candle_dye_product',product_line:'candle_dye',path:'/candle-dye-24-color-set.html'}
   ];
   function quoteAttribution(){
     if(location.pathname!=='/quote.html')return {};
