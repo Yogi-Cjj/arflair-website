@@ -4,10 +4,18 @@ const ready=document.querySelector('#quote-ready');
 const fields=quoteForm.elements;
 const productOptions=new URLSearchParams(location.search);
 
+const inquirySourcePaths=new Map([
+  ['epoxy_collection','/collection-epoxy-resin.html'],
+  ['epoxy_river_guide','/journal/river-table-resin-guide.html'],
+  ['plaster_collection','/collection-resin-casting-powder.html'],
+  ['plaster_guide','/journal/wholesale-plaster-casting-powder.html'],
+  ['candle_dye_collection','/collection-candle-dye.html'],
+  ['candle_dye_product','/candle-dye-24-color-set.html'],
+]);
+
 function quoteSourcePath(){
-  if(productOptions.get('quote_source')==='plaster_guide'){
-    return '/journal/wholesale-plaster-casting-powder.html';
-  }
+  const sourcePath=inquirySourcePaths.get(productOptions.get('quote_source'));
+  if(sourcePath)return sourcePath;
   if(!document.referrer)return location.pathname;
   const referrer=new URL(document.referrer);
   if(referrer.origin!==location.origin)return location.pathname;
