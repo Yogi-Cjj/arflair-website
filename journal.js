@@ -20,7 +20,6 @@ document.querySelector('#privacy').addEventListener('click',()=>document.querySe
 document.querySelector('#open-product-search').addEventListener('click',()=>{document.querySelector('#product-search-dialog').showModal();document.querySelector('#header-search-input').focus()});
 document.querySelector('#header-search-form').addEventListener('submit',e=>{e.preventDefault();location.href='index.html?q='+encodeURIComponent(document.querySelector('#header-search-input').value.trim())+'#collection'});
 document.querySelectorAll('[data-nav-dialog]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();document.querySelector('#'+a.dataset.navDialog+'-dialog').showModal()}));
-document.querySelectorAll('[data-view-season]').forEach(b=>b.addEventListener('click',()=>{location.href='index.html?season='+b.dataset.viewSeason+'#seasonal-showcase'}));
 const inquiryForm=document.querySelector('#inquiry-form');
 inquiryForm.querySelector('.form-intro').textContent='Prepare your project details, then review and send the message to our sales team in WhatsApp.';
 inquiryForm.querySelector('button[type="submit"]').textContent='Prepare WhatsApp inquiry →';
