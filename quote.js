@@ -1,4 +1,4 @@
-(()=>{if(document.getElementById('arflair-analytics'))return;const tag=document.createElement('script');tag.id='arflair-analytics';tag.async=true;tag.src='/analytics.js?v=20261125-whatsapp-en';document.head.append(tag)})();
+(()=>{if(document.getElementById('arflair-analytics'))return;const tag=document.createElement('script');tag.id='arflair-analytics';tag.async=true;tag.src='/analytics.js?v=20261202-campaign-attribution';document.head.append(tag)})();
 const quoteForm=document.querySelector('#quote-request-form');
 const ready=document.querySelector('#quote-ready');
 const fields=quoteForm.elements;

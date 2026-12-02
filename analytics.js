@@ -8,9 +8,27 @@
     try{const parsed=new URL(value,location.href);return parsed.origin+parsed.pathname}catch{return ''}
   }
   const pageLocation=cleanUrl(location.href);
+  const params=new URLSearchParams(location.search);
+  const trafficMedium=new Map([
+    ['youtube','organic_social'],
+    ['pinterest','organic_social'],
+    ['outreach','email']
+  ]);
+  const promotionByPath=new Map([
+    ['/journal/river-table-resin-guide.html','river_table_epoxy'],
+    ['/journal/wholesale-plaster-casting-powder.html','plaster_mix_ratio']
+  ]);
+  const campaignSource=params.get('utm_source');
+  const campaignMedium=trafficMedium.get(campaignSource);
+  const campaignName=promotionByPath.get(location.pathname);
+  const campaign=campaignMedium&&campaignName&&
+    params.get('utm_medium')===campaignMedium&&params.get('utm_campaign')===campaignName
+    ?{campaign_source:campaignSource,campaign_medium:campaignMedium,campaign_name:campaignName}
+    :{};
   window.gtag('js',new Date());
   window.gtag('config',measurementId,{
     page_location:pageLocation,
+    ...campaign,
     page_referrer:document.referrer?cleanUrl(document.referrer):'',
     allow_google_signals:false,
     allow_ad_personalization_signals:false
@@ -23,6 +41,8 @@
     window.gtag('event',name,{send_to:measurementId,page_location:pageLocation,...parameters});
   }
   const quoteSources=[
+    {quote_source:'deep_pour_3gal',product_line:'epoxy_resin',path:'/deep-pour-epoxy-resin-3gal-kit.html'},
+    {quote_source:'plaster_5kg',product_line:'plaster_casting_powder',path:'/plaster-casting-powder-5kg-kit.html'},
     {quote_source:'epoxy_collection',product_line:'epoxy_resin',path:'/collection-epoxy-resin.html'},
     {quote_source:'epoxy_river_guide',product_line:'epoxy_resin',path:'/journal/river-table-resin-guide.html'},
     {quote_source:'plaster_collection',product_line:'plaster_casting_powder',path:'/collection-resin-casting-powder.html'},
@@ -30,16 +50,21 @@
     {quote_source:'candle_dye_collection',product_line:'candle_dye',path:'/collection-candle-dye.html'},
     {quote_source:'candle_dye_product',product_line:'candle_dye',path:'/candle-dye-24-color-set.html'}
   ];
-  function quoteAttribution(){
-    if(location.pathname!=='/quote.html')return {};
-    const source=new URL(location.href).searchParams.get('quote_source');
-    const referrer=document.referrer?new URL(document.referrer):null;
+  function quoteAttribution(url,from){
+    if(url.pathname!=='/quote.html')return {};
+    const source=url.searchParams.get('quote_source');
+    const referrer=from?new URL(from):null;
     const referrerPath=referrer?.origin===location.origin?referrer.pathname:'';
     const match=quoteSources.find(entry=>entry.quote_source===source)||
       quoteSources.find(entry=>entry.path===referrerPath);
-    return match?{quote_source:match.quote_source,product_line:match.product_line}:{};
+    if(!match)return {};
+    return {
+      quote_source:match.quote_source,
+      product_line:match.product_line,
+      ...(url.searchParams.get('inquiry')==='sample'?{inquiry_kind:'sample'}:{})
+    };
   }
-  const attribution=quoteAttribution();
+  const attribution=quoteAttribution(new URL(location.href),document.referrer);
   const navigation=performance.getEntriesByType('navigation')[0];
   if(attribution.quote_source&&(!navigation||navigation.type==='navigate')){
     track('quote_arrival',attribution);
@@ -77,7 +102,7 @@
       }else if(target.protocol==='mailto:'){
         track('email_click',{placement,...(placement==='inquiry_preview'?attribution:{})});
       }else if(target.origin===location.origin&&target.pathname==='/quote.html'){
-        track('quote_click',{placement});
+        track('quote_click',{placement,...quoteAttribution(target,location.href)});
       }
       return;
     }
