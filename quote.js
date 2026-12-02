@@ -5,6 +5,8 @@ const fields=quoteForm.elements;
 const productOptions=new URLSearchParams(location.search);
 
 const inquirySourcePaths=new Map([
+  ['deep_pour_3gal','/deep-pour-epoxy-resin-3gal-kit.html'],
+  ['plaster_5kg','/plaster-casting-powder-5kg-kit.html'],
   ['epoxy_collection','/collection-epoxy-resin.html'],
   ['epoxy_river_guide','/journal/river-table-resin-guide.html'],
   ['plaster_collection','/collection-resin-casting-powder.html'],
@@ -36,6 +38,7 @@ document.querySelector('#quote-edit').addEventListener('click',()=>{ready.hidden
 document.querySelector('#quote-download').addEventListener('click',()=>{if(!preparedBrief)return;const url=URL.createObjectURL(new Blob([preparedBrief],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='arflair-quote-request.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});
 const prefill=productOptions.get('interest');
 if(prefill==='Private Label / OEM / ODM'){fields.projecttype.value='Private Label / OEM / ODM';fields.packaging.value='Private-label packaging';fields.details.required=true;document.querySelector('#quote-custom-required').hidden=false;fields.details.placeholder='Describe your private-label resin or DIY kit requirements, preferred pack sizes, labels, packaging artwork and kit contents…'}else if(prefill){const known=[...fields.product.options].find(o=>o.value.toLowerCase()===prefill.toLowerCase());if(known)fields.product.value=known.value;else{fields.product.value='Multiple Products / Custom Project';fields.details.value=prefill.slice(0,2500)}}
+if(productOptions.get('inquiry')==='sample')fields.stage.value='Requesting samples';
 const requestedQuantity=productOptions.get('quantity');
 if(requestedQuantity&&/^\d{1,9}$/.test(requestedQuantity)&&Number(requestedQuantity)>0)fields.quantity.value=requestedQuantity;
 const requestedSize=(productOptions.get('size')||'').trim().slice(0,120);
