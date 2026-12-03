@@ -42,6 +42,9 @@
   function track(name,parameters={}){
     window.gtag('event',name,{send_to:measurementId,page_location:pageLocation,...parameters});
   }
+  document.addEventListener('plaster-batch-calculated',()=>{
+    track('plaster_batch_calculate',{product_line:'plaster_casting_powder'});
+  });
   const quoteSources=[
     {quote_source:'deep_pour_3gal',product_line:'epoxy_resin',path:'/deep-pour-epoxy-resin-3gal-kit.html'},
     {quote_source:'plaster_5kg',product_line:'plaster_casting_powder',path:'/plaster-casting-powder-5kg-kit.html'},
@@ -49,6 +52,7 @@
     {quote_source:'epoxy_river_guide',product_line:'epoxy_resin',path:'/journal/river-table-resin-guide.html'},
     {quote_source:'plaster_collection',product_line:'plaster_casting_powder',path:'/collection-resin-casting-powder.html'},
     {quote_source:'plaster_guide',product_line:'plaster_casting_powder',path:'/journal/wholesale-plaster-casting-powder.html'},
+    {quote_source:'plaster_calculator',product_line:'plaster_casting_powder',path:'/journal/casting-powder-project-planning.html'},
     {quote_source:'candle_dye_collection',product_line:'candle_dye',path:'/collection-candle-dye.html'},
     {quote_source:'candle_dye_product',product_line:'candle_dye',path:'/candle-dye-24-color-set.html'}
   ];

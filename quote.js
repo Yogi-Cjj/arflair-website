@@ -1,4 +1,4 @@
-(()=>{if(document.getElementById('arflair-analytics'))return;const tag=document.createElement('script');tag.id='arflair-analytics';tag.async=true;tag.src='/analytics.js?v=20261202-campaign-attribution';document.head.append(tag)})();
+(()=>{if(document.getElementById('arflair-analytics'))return;const tag=document.createElement('script');tag.id='arflair-analytics';tag.async=true;tag.src='/analytics.js?v=20261203-plaster-events';document.head.append(tag)})();
 const quoteForm=document.querySelector('#quote-request-form');
 const ready=document.querySelector('#quote-ready');
 const fields=quoteForm.elements;
@@ -11,6 +11,7 @@ const inquirySourcePaths=new Map([
   ['epoxy_river_guide','/journal/river-table-resin-guide.html'],
   ['plaster_collection','/collection-resin-casting-powder.html'],
   ['plaster_guide','/journal/wholesale-plaster-casting-powder.html'],
+  ['plaster_calculator','/journal/casting-powder-project-planning.html'],
   ['candle_dye_collection','/collection-candle-dye.html'],
   ['candle_dye_product','/candle-dye-24-color-set.html'],
 ]);

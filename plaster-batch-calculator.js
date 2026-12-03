@@ -23,6 +23,7 @@
     }
     output.textContent = 'Estimated batch: ' + weight(powder) + ' dry powder and ' + weight(powder / 3)
       + ' water. Powder per usable piece: ' + weight(powderPerPiece) + '.';
+    document.dispatchEvent(new Event('plaster-batch-calculated'));
   });
 
   form.hidden = false;
