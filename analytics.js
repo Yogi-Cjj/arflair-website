@@ -12,11 +12,13 @@
   const trafficMedium=new Map([
     ['youtube','organic_social'],
     ['pinterest','organic_social'],
+    ['instagram','organic_social'],
     ['outreach','email']
   ]);
   const promotionByPath=new Map([
     ['/journal/river-table-resin-guide.html','river_table_epoxy'],
-    ['/journal/wholesale-plaster-casting-powder.html','plaster_mix_ratio']
+    ['/journal/wholesale-plaster-casting-powder.html','plaster_mix_ratio'],
+    ['/journal/casting-powder-project-planning.html','plaster_batch_calculator']
   ]);
   const campaignSource=params.get('utm_source');
   const campaignMedium=trafficMedium.get(campaignSource);
