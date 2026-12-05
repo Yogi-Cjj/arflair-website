@@ -178,3 +178,85 @@ footer .footer-directory{grid-template-columns:1.15fr 1fr 1fr .9fr;gap:clamp(28p
 @media(min-width:741px){.seasonal-showcase{height:clamp(550px,33.333vw,840px)}.seasonal-showcase>.season-slide{height:100%;min-height:0}}
 @media(max-width:740px){.seasonal-showcase{height:clamp(700px,185vw,850px)}.seasonal-showcase>.season-slide{height:100%;min-height:0}#panel-resin{height:100%;min-height:0}#panel-resin .hero-copy{flex:0 0 auto}#panel-resin .hero-background{flex:1 1 0;min-height:0;height:0;aspect-ratio:auto;object-fit:cover;object-position:center}}
 .home-advisor-icon img{display:block;width:72%;height:auto}
+
+/* Reading sizes for shared storefront content. */
+body {
+  font-size: 16px;
+}
+
+.section-heading > p,
+.product .product-card-benefit,
+.product-specs,
+.home-quote-heading > p:last-child {
+  font-size: 16px;
+}
+
+.product h3 {
+  font-size: 19px;
+  line-height: 1.35;
+}
+
+.product-specs > div {
+  grid-template-columns: 3.5em minmax(0, 1fr);
+}
+
+.product-bottom > .quote-product-button {
+  font-size: 15px;
+  line-height: 1.35;
+  white-space: normal;
+  text-align: center;
+}
+
+.product-specs > .product-card-price {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.4em 0.75em;
+  margin-bottom: 0.25em;
+}
+
+.product-specs .product-card-price dt {
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.product-specs .product-card-price dd {
+  color: var(--ink);
+  font-size: 1.375rem;
+}
+
+.product-card-price strong {
+  font-weight: 800;
+}
+
+.home-quote label,
+.home-field-label,
+.home-quote .home-file-drop > span,
+.home-file-note,
+.home-quote-note,
+.footer-directory h4,
+.footer-directory > div > a:not(.brand),
+.footer-directory .footer-brand > p {
+  font-size: 14px;
+}
+
+.home-quote input:not([type=file]),
+.home-quote select,
+.home-quote textarea {
+  font-size: 16px;
+}
+
+@media (max-width: 740px) {
+  .product h3 {
+    font-size: 17px;
+  }
+
+  .product .product-card-benefit,
+  .product-specs {
+    font-size: 15px;
+  }
+
+  .product-specs > div {
+    grid-template-columns: 3.25em minmax(0, 1fr);
+  }
+}

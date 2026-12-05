@@ -12,3 +12,12 @@
 .tech-comparison-table th{background:#f4ecfc;color:#4a1d82}
 .tech-comparison-table a,.oem-spec-guide a{color:#7034ad;text-decoration:underline}
 .oem-spec-guide ol{padding-left:22px;line-height:1.7}
+
+.journal-intro > p:last-child,
+.feature-copy > p:not(.eyebrow),
+.card-excerpt,
+.story-intro,
+.story-step > p,
+.materials-box ul {
+  font-size: 16px;
+}

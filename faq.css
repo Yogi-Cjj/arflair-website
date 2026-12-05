@@ -2,3 +2,15 @@
 @media(min-width:1000px){.help-sidebar{align-self:start;position:sticky;top:25px}}
 @media(max-width:900px){.faq-layout{grid-template-columns:205px minmax(0,1fr);gap:30px}.help-bottom{align-items:start;flex-direction:column}.help-guide-grid{gap:18px}.help-guide-grid h3{font-size:17px}}
 @media(max-width:650px){.help-hero{padding:20px 6% 35px}.help-breadcrumb{margin-bottom:30px}.help-hero h1{letter-spacing:-1.4px}.help-hero>p:not(.eyebrow){font-size:13px;line-height:1.7;max-width:300px;margin:20px auto}.help-search{padding:15px}.help-search input{font-size:12px}.help-popular{font-size:10px;gap:5px}.faq-layout{display:block;padding:32px 6%}.help-sidebar nav{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:25px}.help-sidebar nav button{padding:10px 12px;font-size:11px;border:1px solid #e9dfef;gap:8px}.help-sidebar nav button span{font-size:9px}.sidebar-contact{display:none}.faq-results{margin-bottom:25px;font-size:10px}.faq-group{margin-bottom:32px}.faq-group h2{font-size:21px}.faq-item summary{font-size:13px;padding:18px 0}.faq-answer{font-size:12px;padding-right:15px}.help-guides{padding:36px 6%}.help-section-heading{align-items:start;flex-direction:column;gap:16px}.help-section-heading h2{font-size:28px}.help-guide-grid{grid-template-columns:1fr;gap:30px}.help-guide-grid>a>div{aspect-ratio:1.85}.help-guide-grid h3{max-width:none;font-size:20px;margin-bottom:12px}.help-guide-grid a>p{margin-top:16px}.help-bottom{padding:40px 6%}.help-bottom h2{font-size:30px}.help-bottom p{line-height:1.7}.help-bottom>div:last-child{width:100%}.help-bottom .button{flex:1;justify-content:center;white-space:nowrap;font-size:10px;padding:14px 12px}}
+
+.help-hero > p:not(.eyebrow),
+.faq-answer,
+.help-guide-grid a > p,
+.help-bottom p:not(.eyebrow) {
+  font-size: 16px;
+}
+
+.faq-item summary,
+.help-search input {
+  font-size: 17px;
+}
