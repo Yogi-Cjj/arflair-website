@@ -1,4 +1,9 @@
 const productCardImages = {
+  "candle-dye-main-01-official-logo.jpg": {
+    "thumbnail": "candle-dye-main-01-official-logo-480.webp",
+    "medium": "candle-dye-main-01-official-logo-800.webp",
+    "width": 1254
+  },
   "epoxy-resin-handled-jugs-v1-brandclean-official-logo.webp": {
     "thumbnail": "epoxy-resin-handled-jugs-v1-card-480-brandclean-official-logo.webp",
     "width": 1254
@@ -92,7 +97,8 @@ const productCardImages = {
 function productCardImageAttributes(image) {
   const entry = productCardImages[image];
   if (!entry) return `src="assets/${image}"`;
-  return `src="assets/${entry.thumbnail}" srcset="assets/${entry.thumbnail} 480w, assets/${image} ${entry.width}w" sizes="(max-width: 600px) 45vw, (max-width: 950px) 30vw, 300px"`;
+  const medium = entry.medium ? `assets/${entry.medium} 800w, ` : '';
+  return `src="assets/${entry.thumbnail}" srcset="assets/${entry.thumbnail} 480w, ${medium}assets/${image} ${entry.width}w" sizes="(max-width: 600px) 45vw, (max-width: 950px) 30vw, 300px"`;
 }
 
 (()=>{if(document.getElementById('arflair-analytics'))return;const tag=document.createElement('script');tag.id='arflair-analytics';tag.async=true;tag.src='/analytics.js?v=20261202-campaign-attribution';document.head.append(tag)})();

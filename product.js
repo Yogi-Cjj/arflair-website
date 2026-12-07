@@ -1,5 +1,5 @@
 const mainImage=document.querySelector('#gallery-main');
-document.querySelectorAll('[data-gallery-image]').forEach(button=>button.addEventListener('click',()=>{mainImage.src=button.dataset.galleryImage;mainImage.alt=button.dataset.galleryAlt;document.querySelectorAll('[data-gallery-image]').forEach(item=>{const selected=item===button;item.classList.toggle('selected',selected);item.setAttribute('aria-pressed',String(selected))})}));
+document.querySelectorAll('[data-gallery-image]').forEach(button=>button.addEventListener('click',()=>{if(button.dataset.gallerySrcset){mainImage.srcset=button.dataset.gallerySrcset}else{mainImage.removeAttribute('srcset')}mainImage.src=button.dataset.galleryImage;mainImage.alt=button.dataset.galleryAlt;document.querySelectorAll('[data-gallery-image]').forEach(item=>{const selected=item===button;item.classList.toggle('selected',selected);item.setAttribute('aria-pressed',String(selected))})}));
 const imageViewer=document.querySelector('#product-image-viewer');
 document.querySelector('#open-product-image').addEventListener('click',()=>{const image=imageViewer.querySelector('img');image.src=mainImage.src;image.alt=mainImage.alt;imageViewer.showModal()});
 const productInquiry=document.querySelector('.product-inquiry-form');
