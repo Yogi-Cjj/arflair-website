@@ -51,14 +51,10 @@
   font-size: 16px;
 }
 
-.product-summary .product-detail-price {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.4em 0.75em;
-  margin: 0.5rem 0 0.875rem;
+.product-hero .product-key-facts > .product-detail-price > dd {
+  font-size: 1rem;
+  font-weight: 400;
   color: var(--ink);
-  line-height: 1.4;
 }
 
 .product-detail-price strong {
