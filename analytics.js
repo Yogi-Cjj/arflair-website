@@ -18,7 +18,10 @@
   const promotionByPath=new Map([
     ['/journal/river-table-resin-guide.html','river_table_epoxy'],
     ['/journal/wholesale-plaster-casting-powder.html','plaster_mix_ratio'],
-    ['/journal/casting-powder-project-planning.html','plaster_batch_calculator']
+    ['/journal/casting-powder-project-planning.html','plaster_batch_calculator'],
+    ['/collection-colors-pigments.html','wholesale_craft_pigments'],
+    ['/collection-uv-resin.html','wholesale_uv_resin'],
+    ['/collection-silicone-molds.html','wholesale_silicone_molds']
   ]);
   const campaignSource=params.get('utm_source');
   const campaignMedium=trafficMedium.get(campaignSource);
