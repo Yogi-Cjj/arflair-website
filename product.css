@@ -51,8 +51,7 @@
   font-size: 16px;
 }
 
-.product-hero .product-key-facts > .product-detail-price > dd {
-  font-size: 1rem;
+.product-detail-price dd > span {
   font-weight: 400;
   color: var(--ink);
 }
