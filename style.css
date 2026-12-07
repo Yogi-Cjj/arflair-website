@@ -215,14 +215,8 @@ body {
   margin-bottom: 0.25em;
 }
 
-.product-specs .product-card-price dt {
-  font-size: 1.125rem;
-  font-weight: 700;
-}
-
 .product-specs .product-card-price dd {
   color: var(--ink);
-  font-size: 1.375rem;
 }
 
 .product-card-price strong {
