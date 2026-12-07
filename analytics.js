@@ -30,11 +30,26 @@
     params.get('utm_medium')===campaignMedium&&params.get('utm_campaign')===campaignName
     ?{campaign_source:campaignSource,campaign_medium:campaignMedium,campaign_name:campaignName}
     :{};
+  const referrer=document.referrer?cleanUrl(document.referrer):'';
+  const referrerOrigin=referrer?new URL(referrer).origin:'';
+  const aiReferrers=new Map([
+    ['https://chatgpt.com','chatgpt.com'],
+    ['https://chat.openai.com','chatgpt.com'],
+    ['https://www.perplexity.ai','perplexity.ai'],
+    ['https://perplexity.ai','perplexity.ai'],
+    ['https://copilot.microsoft.com','copilot.microsoft.com'],
+    ['https://gemini.google.com','gemini.google.com']
+  ]);
+  const aiSource=aiReferrers.get(referrerOrigin)||(campaignSource==='chatgpt.com'?'chatgpt.com':'');
+  const navigation=performance.getEntriesByType('navigation')[0];
+  const aiArrival=aiSource&&!campaign.campaign_source&&(!navigation||navigation.type==='navigate');
+  const aiCampaign=aiArrival?{campaign_source:aiSource,campaign_medium:'referral'}:{};
   window.gtag('js',new Date());
   window.gtag('config',measurementId,{
     page_location:pageLocation,
     ...campaign,
-    page_referrer:document.referrer?cleanUrl(document.referrer):'',
+    ...aiCampaign,
+    page_referrer:aiReferrers.has(referrerOrigin)?referrerOrigin:referrer,
     allow_google_signals:false,
     allow_ad_personalization_signals:false
   });
@@ -45,6 +60,7 @@
   function track(name,parameters={}){
     window.gtag('event',name,{send_to:measurementId,page_location:pageLocation,...parameters});
   }
+  if(aiArrival)track('ai_referral',{ai_source:aiSource});
   document.addEventListener('plaster-batch-calculated',()=>{
     track('plaster_batch_calculate',{product_line:'plaster_casting_powder'});
   });
@@ -78,7 +94,6 @@
     };
   }
   const attribution=quoteAttribution(new URL(location.href),document.referrer);
-  const navigation=performance.getEntriesByType('navigation')[0];
   if(attribution.quote_source&&(!navigation||navigation.type==='navigate')){
     track('quote_arrival',attribution);
   }
