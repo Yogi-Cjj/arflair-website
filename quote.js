@@ -14,6 +14,9 @@ const inquirySourcePaths=new Map([
   ['plaster_calculator','/journal/casting-powder-project-planning.html'],
   ['candle_dye_collection','/collection-candle-dye.html'],
   ['new_arrivals_collection','/collection-new-arrivals.html'],
+  ['pigments_sourcing_guide','/collection-colors-pigments.html'],
+  ['uv_sourcing_guide','/collection-uv-resin.html'],
+  ['silicone_mold_sourcing_guide','/collection-silicone-molds.html'],
   ['candle_dye_product','/candle-dye-24-color-set.html'],
 ]);
 

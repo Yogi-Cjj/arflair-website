@@ -55,6 +55,9 @@
     {quote_source:'plaster_calculator',product_line:'plaster_casting_powder',path:'/journal/casting-powder-project-planning.html'},
     {quote_source:'candle_dye_collection',product_line:'candle_dye',path:'/collection-candle-dye.html'},
     {quote_source:'new_arrivals_collection',product_line:'new_arrivals',path:'/collection-new-arrivals.html'},
+    {quote_source:'pigments_sourcing_guide',product_line:'resin_pigments',path:'/collection-colors-pigments.html'},
+    {quote_source:'uv_sourcing_guide',product_line:'uv_resin',path:'/collection-uv-resin.html'},
+    {quote_source:'silicone_mold_sourcing_guide',product_line:'silicone_molds',path:'/collection-silicone-molds.html'},
     {quote_source:'candle_dye_product',product_line:'candle_dye',path:'/candle-dye-24-color-set.html'}
   ];
   function quoteAttribution(url,from){
