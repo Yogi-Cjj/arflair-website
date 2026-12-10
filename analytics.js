@@ -80,6 +80,7 @@
     {quote_source:'ocean_wave_lacing_guide',product_line:'resin_pigments',path:'/journal/ocean-wave-epoxy-white-lacing.html'},
     {quote_source:'resin_bookmark_bending_guide',product_line:'silicone_molds',path:'/journal/why-resin-bookmarks-bend.html'},
     {quote_source:'pressed_flower_casting_guide',product_line:'epoxy_resin',path:'/journal/dried-flower-casting.html'},
+    {quote_source:'epoxy_crystallization_guide',product_line:'epoxy_resin',path:'/journal/epoxy-resin-crystallization-in-bottle.html'},
     {quote_source:'epoxy_river_guide',product_line:'epoxy_resin',path:'/journal/river-table-resin-guide.html'},
     {quote_source:'plaster_collection',product_line:'plaster_casting_powder',path:'/collection-resin-casting-powder.html'},
     {quote_source:'plaster_guide',product_line:'plaster_casting_powder',path:'/journal/wholesale-plaster-casting-powder.html'},
