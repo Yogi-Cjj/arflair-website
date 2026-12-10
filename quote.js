@@ -1,4 +1,4 @@
-(()=>{if(document.getElementById('arflair-analytics'))return;const tag=document.createElement('script');tag.id='arflair-analytics';tag.async=true;tag.src='/analytics.js?v=20261210-silicone-demolding';document.head.append(tag)})();
+(()=>{if(document.getElementById('arflair-analytics'))return;const tag=document.createElement('script');tag.id='arflair-analytics';tag.async=true;tag.src='/analytics.js?v=20261210-epoxy-yellowing';document.head.append(tag)})();
 const quoteForm=document.querySelector('#quote-request-form');
 const ready=document.querySelector('#quote-ready');
 const fields=quoteForm.elements;
@@ -23,6 +23,7 @@ const inquirySourcePaths=new Map([
   ['epoxy_crystallization_guide','/journal/epoxy-resin-crystallization-in-bottle.html'],
   ['soy_wax_frosting_guide','/journal/soy-wax-frosting-colored-candles.html'],
   ['plaster_water_marks_guide','/journal/water-marks-on-plaster-trays-and-coasters.html'],
+  ['clear_epoxy_yellowing_guide','/journal/why-clear-epoxy-resin-turns-yellow.html'],
   ['silicone_mold_sticking_guide','/journal/epoxy-resin-sticking-to-silicone-mold.html'],
   ['epoxy_river_guide','/journal/river-table-resin-guide.html'],
   ['plaster_collection','/collection-resin-casting-powder.html'],
