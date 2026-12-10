@@ -1,4 +1,4 @@
-(()=>{if(document.getElementById('arflair-analytics'))return;const tag=document.createElement('script');tag.id='arflair-analytics';tag.async=true;tag.src='/analytics.js?v=20261210-epoxy-storage';document.head.append(tag)})();
+(()=>{if(document.getElementById('arflair-analytics'))return;const tag=document.createElement('script');tag.id='arflair-analytics';tag.async=true;tag.src='/analytics.js?v=20261210-soy-frosting';document.head.append(tag)})();
 const quoteForm=document.querySelector('#quote-request-form');
 const ready=document.querySelector('#quote-ready');
 const fields=quoteForm.elements;
@@ -21,6 +21,7 @@ const inquirySourcePaths=new Map([
   ['resin_bookmark_bending_guide','/journal/why-resin-bookmarks-bend.html'],
   ['pressed_flower_casting_guide','/journal/dried-flower-casting.html'],
   ['epoxy_crystallization_guide','/journal/epoxy-resin-crystallization-in-bottle.html'],
+  ['soy_wax_frosting_guide','/journal/soy-wax-frosting-colored-candles.html'],
   ['epoxy_river_guide','/journal/river-table-resin-guide.html'],
   ['plaster_collection','/collection-resin-casting-powder.html'],
   ['plaster_guide','/journal/wholesale-plaster-casting-powder.html'],
