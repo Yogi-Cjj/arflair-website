@@ -55,3 +55,24 @@
   color: var(--purple);
   font-weight: 800;
 }
+
+.product-quote-fill {
+  max-width: 26rem;
+  margin: 0 0 1rem;
+}
+
+.product-quote-fill label {
+  display: block;
+  margin-bottom: .35rem;
+  font-weight: 600;
+}
+
+.product-quote-fill select {
+  width: 100%;
+  padding: .65rem .75rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+}

@@ -68,6 +68,8 @@
     {quote_source:'deep_pour_3gal',product_line:'epoxy_resin',path:'/deep-pour-epoxy-resin-3gal-kit.html'},
     {quote_source:'plaster_5kg',product_line:'plaster_casting_powder',path:'/plaster-casting-powder-5kg-kit.html'},
     {quote_source:'epoxy_collection',product_line:'epoxy_resin',path:'/collection-epoxy-resin.html'},
+    {quote_source:'casting_collection',product_line:'epoxy_resin',path:'/collection-casting-resin.html'},
+    {quote_source:'epoxy_art_1gal',product_line:'epoxy_resin',path:'/epoxy-resin-1gal-kit.html'},
     {quote_source:'epoxy_river_guide',product_line:'epoxy_resin',path:'/journal/river-table-resin-guide.html'},
     {quote_source:'plaster_collection',product_line:'plaster_casting_powder',path:'/collection-resin-casting-powder.html'},
     {quote_source:'plaster_guide',product_line:'plaster_casting_powder',path:'/journal/wholesale-plaster-casting-powder.html'},

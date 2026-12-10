@@ -1,4 +1,4 @@
-(()=>{if(document.getElementById('arflair-analytics'))return;const tag=document.createElement('script');tag.id='arflair-analytics';tag.async=true;tag.src='/analytics.js?v=20261204-new-arrivals';document.head.append(tag)})();
+(()=>{if(document.getElementById('arflair-analytics'))return;const tag=document.createElement('script');tag.id='arflair-analytics';tag.async=true;tag.src='/analytics.js?v=20261210-procurement';document.head.append(tag)})();
 const quoteForm=document.querySelector('#quote-request-form');
 const ready=document.querySelector('#quote-ready');
 const fields=quoteForm.elements;
@@ -8,6 +8,8 @@ const inquirySourcePaths=new Map([
   ['deep_pour_3gal','/deep-pour-epoxy-resin-3gal-kit.html'],
   ['plaster_5kg','/plaster-casting-powder-5kg-kit.html'],
   ['epoxy_collection','/collection-epoxy-resin.html'],
+  ['casting_collection','/collection-casting-resin.html'],
+  ['epoxy_art_1gal','/epoxy-resin-1gal-kit.html'],
   ['epoxy_river_guide','/journal/river-table-resin-guide.html'],
   ['plaster_collection','/collection-resin-casting-powder.html'],
   ['plaster_guide','/journal/wholesale-plaster-casting-powder.html'],
