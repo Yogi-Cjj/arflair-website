@@ -1,4 +1,4 @@
-(()=>{if(document.getElementById('arflair-analytics'))return;const tag=document.createElement('script');tag.id='arflair-analytics';tag.async=true;tag.src='/analytics.js?v=20261210-wave-guide';document.head.append(tag)})();
+(()=>{if(document.getElementById('arflair-analytics'))return;const tag=document.createElement('script');tag.id='arflair-analytics';tag.async=true;tag.src='/analytics.js?v=20261210-bookmark-flower';document.head.append(tag)})();
 const quoteForm=document.querySelector('#quote-request-form');
 const ready=document.querySelector('#quote-ready');
 const fields=quoteForm.elements;
@@ -18,6 +18,8 @@ const inquirySourcePaths=new Map([
   ['glow_powder_epoxy_guide','/journal/glow-powder-in-epoxy-resin.html'],
   ['remeltable_mold_epoxy_guide','/journal/remeltable-mold-maker-for-epoxy.html'],
   ['ocean_wave_lacing_guide','/journal/ocean-wave-epoxy-white-lacing.html'],
+  ['resin_bookmark_bending_guide','/journal/why-resin-bookmarks-bend.html'],
+  ['pressed_flower_casting_guide','/journal/dried-flower-casting.html'],
   ['epoxy_river_guide','/journal/river-table-resin-guide.html'],
   ['plaster_collection','/collection-resin-casting-powder.html'],
   ['plaster_guide','/journal/wholesale-plaster-casting-powder.html'],
