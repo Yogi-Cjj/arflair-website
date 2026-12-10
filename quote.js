@@ -1,4 +1,4 @@
-(()=>{if(document.getElementById('arflair-analytics'))return;const tag=document.createElement('script');tag.id='arflair-analytics';tag.async=true;tag.src='/analytics.js?v=20261210-journal-guides';document.head.append(tag)})();
+(()=>{if(document.getElementById('arflair-analytics'))return;const tag=document.createElement('script');tag.id='arflair-analytics';tag.async=true;tag.src='/analytics.js?v=20261210-finish-guides';document.head.append(tag)})();
 const quoteForm=document.querySelector('#quote-request-form');
 const ready=document.querySelector('#quote-ready');
 const fields=quoteForm.elements;
@@ -13,6 +13,8 @@ const inquirySourcePaths=new Map([
   ['chameleon_mica_guide','/journal/chameleon-mica-powder-for-epoxy-resin.html'],
   ['plaster_bubble_guide','/journal/reduce-air-bubbles-in-plaster-casting.html'],
   ['uv_cure_guide','/journal/uv-resin-curing-troubleshooting.html'],
+  ['cloudy_epoxy_mold_guide','/journal/cloudy-epoxy-resin-after-demolding.html'],
+  ['epoxy_fisheyes_guide','/journal/epoxy-fisheyes-and-craters.html'],
   ['epoxy_river_guide','/journal/river-table-resin-guide.html'],
   ['plaster_collection','/collection-resin-casting-powder.html'],
   ['plaster_guide','/journal/wholesale-plaster-casting-powder.html'],

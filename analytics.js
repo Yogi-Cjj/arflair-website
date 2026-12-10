@@ -73,6 +73,8 @@
     {quote_source:'chameleon_mica_guide',product_line:'resin_pigments',path:'/journal/chameleon-mica-powder-for-epoxy-resin.html'},
     {quote_source:'plaster_bubble_guide',product_line:'plaster_casting_powder',path:'/journal/reduce-air-bubbles-in-plaster-casting.html'},
     {quote_source:'uv_cure_guide',product_line:'uv_resin',path:'/journal/uv-resin-curing-troubleshooting.html'},
+    {quote_source:'cloudy_epoxy_mold_guide',product_line:'silicone_molds',path:'/journal/cloudy-epoxy-resin-after-demolding.html'},
+    {quote_source:'epoxy_fisheyes_guide',product_line:'epoxy_resin',path:'/journal/epoxy-fisheyes-and-craters.html'},
     {quote_source:'epoxy_river_guide',product_line:'epoxy_resin',path:'/journal/river-table-resin-guide.html'},
     {quote_source:'plaster_collection',product_line:'plaster_casting_powder',path:'/collection-resin-casting-powder.html'},
     {quote_source:'plaster_guide',product_line:'plaster_casting_powder',path:'/journal/wholesale-plaster-casting-powder.html'},
