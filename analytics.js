@@ -82,6 +82,7 @@
     {quote_source:'pressed_flower_casting_guide',product_line:'epoxy_resin',path:'/journal/dried-flower-casting.html'},
     {quote_source:'epoxy_crystallization_guide',product_line:'epoxy_resin',path:'/journal/epoxy-resin-crystallization-in-bottle.html'},
     {quote_source:'soy_wax_frosting_guide',product_line:'candle_dye',path:'/journal/soy-wax-frosting-colored-candles.html'},
+    {quote_source:'layered_candle_dye_bleeding_guide',product_line:'candle_dye',path:'/journal/candle-dye-bleeding-in-layered-candles.html'},
     {quote_source:'plaster_water_marks_guide',product_line:'plaster_casting_powder',path:'/journal/water-marks-on-plaster-trays-and-coasters.html'},
     {quote_source:'clear_epoxy_yellowing_guide',product_line:'epoxy_resin',path:'/journal/why-clear-epoxy-resin-turns-yellow.html'},
     {quote_source:'silicone_mold_sticking_guide',product_line:'silicone_molds',path:'/journal/epoxy-resin-sticking-to-silicone-mold.html'},
