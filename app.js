@@ -142,7 +142,7 @@ let swipeStart=null;
 carousel.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')swipeStart={x:e.clientX,y:e.clientY}});
 carousel.addEventListener('pointerup',e=>{if(!swipeStart)return;const dx=e.clientX-swipeStart.x,dy=e.clientY-swipeStart.y;swipeStart=null;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy))moveSeason(seasonIndex+(dx<0?1:-1))});
 carousel.addEventListener('pointercancel',()=>{swipeStart=null});
-const requestedSeason=homeParams.get('season');showSeason(requestedSeason==='0'?1:requestedSeason==='1'?2:0);syncSeasonTimer();
+const requestedSeason=homeParams.get('season');showSeason(requestedSeason==='1'?1:0);syncSeasonTimer();
 
 document.querySelectorAll('[data-hero-slide]').forEach(button=>button.addEventListener('click',()=>moveSeason(Number(button.dataset.heroSlide))));
 // Compact header destinations and actions.
