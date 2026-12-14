@@ -5,6 +5,8 @@ const fields=quoteForm.elements;
 const productOptions=new URLSearchParams(location.search);
 
 const inquirySourcePaths=new Map([
+  ['custom_kit','/custom-resin-diy-craft-kits.html'],
+  ['kit_guide','/journal/private-label-diy-kit.html'],
   ['deep_pour_3gal','/deep-pour-epoxy-resin-3gal-kit.html'],
   ['plaster_5kg','/plaster-casting-powder-5kg-kit.html'],
   ['epoxy_collection','/collection-epoxy-resin.html'],
@@ -74,7 +76,38 @@ const quoteInterestAliases=new Map([
 ]);
 const interest=productOptions.get('interest');
 const prefill=quoteInterestAliases.get(interest) || interest;
-if(prefill==='Private Label / OEM / ODM'){fields.projecttype.value='Private Label / OEM / ODM';fields.packaging.value='Private-label packaging';fields.details.required=true;document.querySelector('#quote-custom-required').hidden=false;fields.details.placeholder='Describe your private-label resin or DIY kit requirements, preferred pack sizes, labels, packaging artwork and kit contents…'}else if(prefill){const known=[...fields.product.options].find(o=>o.value.toLowerCase()===prefill.toLowerCase());if(known)fields.product.value=known.value;else{fields.product.value='Multiple Products / Custom Project';fields.details.value=prefill.slice(0,2500)}}
+const privateType = 'Private Label / OEM / ODM';
+const kitType = 'Custom DIY Kit Project';
+const kitProduct = 'Custom Resin DIY Craft Kits';
+const originalHint = fields.details.placeholder;
+function updateProjectHint(){
+  const branded = fields.projecttype.value === privateType;
+  fields.details.required = branded;
+  document.querySelector('#quote-custom-required').hidden = !branded;
+  fields.details.placeholder = branded
+    ? 'Describe the product, pack size, label artwork, target market and packaging needs.'
+    : fields.projecttype.value === kitType
+      ? 'Describe the finished project, pieces per kit, tools, colors and instructions.'
+      : originalHint;
+}
+if(prefill === privateType || (prefill === kitProduct && productOptions.get('project') === 'private-label')){
+  fields.projecttype.value = privateType;
+  fields.packaging.value = 'Private-label packaging';
+} else if(prefill === kitProduct){
+  fields.projecttype.value = kitType;
+  fields.packaging.value = 'Custom DIY kit packaging';
+}
+let packagingEdited = false;
+fields.packaging.addEventListener('change',()=>{packagingEdited = true});
+fields.projecttype.addEventListener('change',()=>{
+  updateProjectHint();
+  if(!packagingEdited){
+    fields.packaging.value = fields.projecttype.value === privateType ? 'Private-label packaging'
+      : fields.projecttype.value === kitType ? 'Custom DIY kit packaging' : 'To be discussed';
+  }
+});
+updateProjectHint();
+if(prefill && prefill !== privateType){const known=[...fields.product.options].find(o=>o.value.toLowerCase()===prefill.toLowerCase());if(known)fields.product.value=known.value;else{fields.product.value='Multiple Products / Custom Project';fields.details.value=prefill.slice(0,2500)}}
 if(productOptions.get('inquiry')==='sample')fields.stage.value='Requesting samples';
 const requestedQuantity=productOptions.get('quantity');
 const exactQuantity=/^\d{1,9}$/.test(requestedQuantity)?Number(requestedQuantity):0;
