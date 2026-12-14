@@ -53,7 +53,7 @@ const fileInput=document.querySelector('#quote-files');
 const fileList=document.querySelector('#quote-file-list');
 const fileError=document.querySelector('#quote-file-error');
 function quantityLabel(range){
-  return exactQuantity && requestedQuantityRange === range ? exactQuantity + ' sets (' + range + ')' : range;
+  return exactQuantity && requestedQuantityRange === range ? exactQuantity + ' ' + (quantityUnit || 'sets') + ' (' + range + ')' : range;
 }
 function refreshSummary(){document.querySelector('#summary-product').textContent=fields.product.value||'Not selected yet';document.querySelector('#summary-quantity').textContent=quantityLabel(fields.quantity.value.trim())||'To be confirmed';document.querySelector('#summary-packaging').textContent=fields.packaging.value;}
 quoteForm.addEventListener('input',refreshSummary);quoteForm.addEventListener('change',refreshSummary);
@@ -79,6 +79,27 @@ if(productOptions.get('inquiry')==='sample')fields.stage.value='Requesting sampl
 const requestedQuantity=productOptions.get('quantity');
 const exactQuantity=/^\d{1,9}$/.test(requestedQuantity)?Number(requestedQuantity):0;
 let requestedQuantityRange='';
+const defaultQuantities = [...fields.quantity.options];
+let quantityUnit = '';
+function syncMoldQuantities(){
+  const unit = fields.product.selectedOptions[0]?.dataset.moldUnit || '';
+  if(unit === quantityUnit) return;
+  quantityUnit = unit;
+  requestedQuantityRange = '';
+  const options = unit ? [defaultQuantities[0], ...[
+    [1,'Under 50'], [50,'50'], [51,'51-99'], [100,'100-299'],
+    [300,'300-999'], [1000,'1000-4999'], [5000,'5000+']
+  ].map(([min,label])=>{
+    const option = new Option(label+' '+unit);
+    option.dataset.minQuantity = min;
+    return option;
+  })] : defaultQuantities;
+  fields.quantity.replaceChildren(...options);
+  fields.quantity.value = '';
+}
+fields.product.addEventListener('input',syncMoldQuantities);
+fields.product.addEventListener('change',syncMoldQuantities);
+syncMoldQuantities();
 if(exactQuantity>0){
   const range=[...fields.quantity.options].reverse()
     .find(option=>option.dataset.minQuantity && exactQuantity>=Number(option.dataset.minQuantity));
