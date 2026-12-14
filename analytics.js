@@ -61,6 +61,9 @@
     window.gtag('event',name,{send_to:measurementId,page_location:pageLocation,...parameters});
   }
   if(aiArrival)track('ai_referral',{ai_source:aiSource});
+  document.addEventListener('resin-estimated', event => {
+    track('resin_estimate_use', {product_line:'epoxy_resin', estimate_type:event.detail === 'coat' ? 'coating' : 'casting'});
+  });
   document.addEventListener('plaster-batch-calculated',()=>{
     track('plaster_batch_calculate',{product_line:'plaster_casting_powder'});
   });

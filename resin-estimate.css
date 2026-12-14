@@ -1,0 +1,19 @@
+.resin-estimate {
+  box-sizing: border-box;
+  max-width: 72rem;
+  width: 100%;
+  margin: 2rem auto;
+  padding: clamp(1rem, 3vw, 2rem);
+  background: #faf8fc;
+  border: 1px solid #ebdff8;
+  border-radius: 12px;
+  scroll-margin-top: 8rem;
+  text-align: left;
+}
+.resin-estimate h2 {font-size:clamp(1.35rem, 3vw, 1.8rem);line-height:1.25;margin:0 0 1rem}
+.resin-estimate p {line-height:1.65;margin:.75rem 0}
+.resin-estimate a {color:#65299f;text-decoration:underline}
+.estimate-fields:not([hidden]) {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:1rem;margin:1.25rem 0}
+.estimate-fields label {font-weight:600;display:flex;flex-direction:column;gap:.5rem;min-width:0}
+.estimate-fields input {width:100%;box-sizing:border-box;font:inherit;font-size:1rem;border:1px solid #aa96be;border-radius:6px;padding:.75rem;background:white;color:#241d31;margin-top:auto}
+.estimate-fields output {grid-column:1/-1;font-weight:700;color:#62249c;overflow-wrap:anywhere}
