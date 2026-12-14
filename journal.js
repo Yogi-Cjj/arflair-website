@@ -10,7 +10,7 @@ menu.addEventListener('focusout',()=>setTimeout(()=>{if(!menu.contains(document.
 menu.addEventListener('keydown',e=>{if(e.key==='Escape'){menu.open=false;menu.querySelector('summary').focus()}});
 document.addEventListener('click',e=>{if(!menu.contains(e.target))menu.open=false});
 menu.querySelectorAll('a,button').forEach(el=>el.addEventListener('click',()=>{menu.open=false}));
-document.querySelectorAll('[data-home-category]').forEach(a=>{a.href='index.html?category='+encodeURIComponent(a.dataset.homeCategory)+'#collection'});
+document.querySelectorAll('[data-home-category]').forEach(a=>{a.href='/?category='+encodeURIComponent(a.dataset.homeCategory)+'#collection'});
 const inquiry=document.querySelector('#inquiry');
 function openInquiry(interest){const select=inquiry.querySelector('select');if(![...select.options].some(o=>o.value===interest))select.add(new Option(interest,interest));select.value=interest;document.querySelector('#form-status').textContent='';inquiry.showModal()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-inquiry]');if(b)openInquiry(b.dataset.inquiry)});
@@ -18,7 +18,7 @@ document.querySelectorAll('.close').forEach(b=>b.addEventListener('click',()=>b.
 document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}}));
 document.querySelector('#privacy').addEventListener('click',()=>document.querySelector('#privacy-dialog').showModal());
 document.querySelector('#open-product-search').addEventListener('click',()=>{document.querySelector('#product-search-dialog').showModal();document.querySelector('#header-search-input').focus()});
-document.querySelector('#header-search-form').addEventListener('submit',e=>{e.preventDefault();location.href='index.html?q='+encodeURIComponent(document.querySelector('#header-search-input').value.trim())+'#collection'});
+document.querySelector('#header-search-form').addEventListener('submit',e=>{e.preventDefault();location.href='/?q='+encodeURIComponent(document.querySelector('#header-search-input').value.trim())+'#collection'});
 document.querySelectorAll('[data-nav-dialog]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();document.querySelector('#'+a.dataset.navDialog+'-dialog').showModal()}));
 const inquiryForm=document.querySelector('#inquiry-form');
 inquiryForm.querySelector('.form-intro').textContent='Prepare your project details, then review and send the message to our sales team in WhatsApp.';
