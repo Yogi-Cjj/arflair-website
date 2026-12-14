@@ -5,6 +5,9 @@ const fields=quoteForm.elements;
 const productOptions=new URLSearchParams(location.search);
 
 const inquirySourcePaths=new Map([
+  ['home_brand','/'],
+  ['deep_pour_collection','/collection-deep-pour-resin.html'],
+  ['remeltable_collection','/collection-silicone-mold-making.html'],
   ['custom_kit','/custom-resin-diy-craft-kits.html'],
   ['kit_guide','/journal/private-label-diy-kit.html'],
   ['deep_pour_3gal','/deep-pour-epoxy-resin-3gal-kit.html'],
@@ -90,7 +93,7 @@ function updateProjectHint(){
       ? 'Describe the finished project, pieces per kit, tools, colors and instructions.'
       : originalHint;
 }
-if(prefill === privateType || (prefill === kitProduct && productOptions.get('project') === 'private-label')){
+if(prefill === privateType || ([kitProduct, 'Epoxy Resin Wholesale', 'Wholesale Clear UV Resin'].includes(prefill) && productOptions.get('project') === 'private-label')){
   fields.projecttype.value = privateType;
   fields.packaging.value = 'Private-label packaging';
 } else if(prefill === kitProduct){
