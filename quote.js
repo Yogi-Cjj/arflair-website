@@ -80,17 +80,20 @@ const requestedQuantity=productOptions.get('quantity');
 const exactQuantity=/^\d{1,9}$/.test(requestedQuantity)?Number(requestedQuantity):0;
 let requestedQuantityRange='';
 const defaultQuantities = [...fields.quantity.options];
-let quantityUnit = '';
+let quantityUnit = '', quantityMinimum = 50;
 function syncMoldQuantities(){
   const unit = fields.product.selectedOptions[0]?.dataset.moldUnit || '';
-  if(unit === quantityUnit) return;
+  const minimum = Number(fields.product.selectedOptions[0]?.dataset.moldMin || 50);
+  if(unit === quantityUnit && minimum === quantityMinimum) return;
+  quantityMinimum = minimum;
   quantityUnit = unit;
   requestedQuantityRange = '';
   const options = unit ? [defaultQuantities[0], ...[
-    [1,'Under 50'], [50,'50'], [51,'51-99'], [100,'100-299'],
+    ...(minimum === 100 ? [[1,'Under 100']] : [[1,'Under 50'], [50,'50'], [51,'51-99']]), [100,'100-299'],
     [300,'300-999'], [1000,'1000-4999'], [5000,'5000+']
   ].map(([min,label])=>{
-    const option = new Option(label+' '+unit);
+    const suffix = minimum === 100 && min === 1 ? ' (sample inquiry)' : '';
+    const option = new Option(label+' '+unit+suffix);
     option.dataset.minQuantity = min;
     return option;
   })] : defaultQuantities;
