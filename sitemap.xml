@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://www.arflairresin.com/</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.00</priority>
   </url>
@@ -68,7 +68,7 @@
   </url>
   <url>
     <loc>https://www.arflairresin.com/collection-epoxy-resin.html</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -98,13 +98,13 @@
   </url>
   <url>
     <loc>https://www.arflairresin.com/collection-uv-resin.html</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://www.arflairresin.com/custom-resin-diy-craft-kits.html</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.80</priority>
   </url>
@@ -182,7 +182,7 @@
   </url>
   <url>
     <loc>https://www.arflairresin.com/quote.html</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
   </url>
@@ -290,7 +290,7 @@
   </url>
   <url>
     <loc>https://www.arflairresin.com/journal/private-label-diy-kit.html</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
@@ -424,4 +424,10 @@
   <url><loc>https://www.arflairresin.com/journal/opaque-epoxy-resin-without-shimmer.html</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://www.arflairresin.com/journal/how-much-resin-for-a-silicone-mold.html</loc><lastmod>2026-12-14</lastmod></url>
   <url><loc>https://www.arflairresin.com/journal/air-bubbles-in-resin-keychain-molds.html</loc><lastmod>2026-12-14</lastmod></url>
+  <url>
+    <loc>https://www.arflairresin.com/private-label-resin.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.90</priority>
+  </url>
 </urlset>

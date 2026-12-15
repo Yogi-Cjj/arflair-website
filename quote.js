@@ -6,6 +6,7 @@ const productOptions=new URLSearchParams(location.search);
 
 const inquirySourcePaths=new Map([
   ['home_brand','/'],
+  ['brand_resin','/private-label-resin.html'],
   ['deep_pour_collection','/collection-deep-pour-resin.html'],
   ['remeltable_collection','/collection-silicone-mold-making.html'],
   ['custom_kit','/custom-resin-diy-craft-kits.html'],
