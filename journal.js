@@ -10,7 +10,6 @@ menu.addEventListener('focusout',()=>setTimeout(()=>{if(!menu.contains(document.
 menu.addEventListener('keydown',e=>{if(e.key==='Escape'){menu.open=false;menu.querySelector('summary').focus()}});
 document.addEventListener('click',e=>{if(!menu.contains(e.target))menu.open=false});
 menu.querySelectorAll('a,button').forEach(el=>el.addEventListener('click',()=>{menu.open=false}));
-document.querySelectorAll('[data-home-category]').forEach(a=>{a.href='/?category='+encodeURIComponent(a.dataset.homeCategory)+'#collection'});
 const inquiry=document.querySelector('#inquiry');
 function openInquiry(interest){const select=inquiry.querySelector('select');if(![...select.options].some(o=>o.value===interest))select.add(new Option(interest,interest));select.value=interest;document.querySelector('#form-status').textContent='';inquiry.showModal()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-inquiry]');if(b)openInquiry(b.dataset.inquiry)});
