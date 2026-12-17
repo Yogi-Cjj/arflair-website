@@ -151,6 +151,10 @@ if(exactQuantity>0){
     fields.quantity.addEventListener('change',()=>{requestedQuantityRange=''});
   }
 }
+const depthMm = Number(productOptions.get('depth_mm'));
+if (depthMm >= 0.01 && depthMm <= 10000 && ['casting_collection','deep_pour_collection'].includes(productOptions.get('quote_source'))) {
+  fields.details.value += (fields.details.value ? '\n' : '') + 'Planned depth per layer for review: ' + depthMm + ' mm';
+}
 const requestedSize=(productOptions.get('size')||'').trim().slice(0,120);
 if(requestedSize)fields.details.value+=(fields.details.value?'\n':'')+'Preferred size: '+requestedSize;
 refreshSummary();

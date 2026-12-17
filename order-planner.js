@@ -12,11 +12,12 @@
     const url = card.querySelector('.quote-product-button')?.href;
     const product = card.querySelector('h3 a');
     if (!url || !product) continue;
-    const key = new URL(url).searchParams.get('interest');
+    const params = new URL(url).searchParams;
+    const key = params.get('interest');
     const price = card.querySelector('.product-card-price strong')?.textContent.trim();
     const moq = Array.from(card.querySelectorAll('dt')).find(el => el.textContent.trim() === 'MOQ')?.nextElementSibling?.textContent.trim().match(/^(\d+) (sets?|pcs)$/i);
     if (!key || !price || !/^\$\d+\.\d{2}$/.test(price) || !moq) continue;
-    goods.set(product.getAttribute('href'), {key, cents:Number(price.slice(1).replace('.', '')), min:Number(moq[1]), unit:moq[2]==='pcs'?'pieces':'sets', product});
+    goods.set(product.getAttribute('href'), {key, size:params.get('size') || '', cents:Number(price.slice(1).replace('.', '')), min:Number(moq[1]), unit:moq[2]==='pcs'?'pieces':'sets', product});
   }
   for (const option of interest.options) {
     const item = goods.get(option.dataset.path);
@@ -25,6 +26,7 @@
   }
   function update() {
     const item = goods.get(interest.selectedOptions[0].dataset.path);
+    if (form.elements.size) form.elements.size.value = item.size;
     quantity.min = item.min;
     count.textContent = 'Quantity (' + item.unit + ', min. ' + item.min + ')';
     details.href = item.product.href;
