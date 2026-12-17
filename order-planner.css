@@ -1,0 +1,15 @@
+.order-planner{margin:1.5rem 0 2rem;background:#f8f5fc;border:1px solid #e8def3;border-radius:14px;padding:clamp(16px,2vw,28px);color:#282035}
+.order-planner h2{font-size:clamp(1.25rem,2vw,1.6rem);line-height:1.25;margin:0 0 .45rem}
+.order-planner p{font-size:1rem;line-height:1.55;margin:0;color:#524760;max-width:90ch}
+.order-planner form:not([hidden]){display:grid;grid-template-columns:minmax(0,2fr) minmax(180px,1fr) minmax(150px,1fr) auto;align-items:end;gap:14px;margin-top:18px}
+.order-planner form[hidden]{display:none}
+.order-planner label,.order-planner .estimate{display:grid;min-width:0;font-size:.875rem;font-weight:700;gap:6px}
+.order-planner :is(input,select,button,output){box-sizing:border-box;min-height:46px;width:100%;min-width:0;border-radius:7px;font:inherit;font-size:1rem}
+.order-planner :is(input,select){padding:9px;background:white;border:1px solid #b9abcd;color:inherit}
+.order-planner button{background:#6c32a6;color:white;font-weight:700;cursor:pointer;padding:10px 18px;border:0}
+.order-planner button:hover{background:#52237e}
+.order-planner output{display:flex;align-items:center;color:#622b9a;overflow-wrap:anywhere}
+.order-planner small{grid-column:1/-1;line-height:1.6;font-size:.875rem}
+.order-planner small a{color:#642b99;text-decoration:underline}
+@media(max-width:1100px){.order-planner form:not([hidden]){grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:650px){.order-planner form:not([hidden]){grid-template-columns:minmax(0,1fr)}}
