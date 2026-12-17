@@ -7,6 +7,8 @@
   const weight = grams => grams >= 1000 ? format.format(grams / 1000) + ' kg' : format.format(grams) + ' g';
 
   const kits = [[1,"1 kg Plaster Craft Starter Kit"],[3,"3 kg Plaster Decor Casting Kit"],[5,"5 kg Plaster Studio Casting Kit"]];
+  const prices = form.dataset.prices.split(',').map(Number);
+  const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
   const results = form.querySelector('#plaster-kit-results');
   const list = results.querySelector('ul');
   function clearKits() {
@@ -32,7 +34,7 @@
     }
     output.textContent = 'Estimated batch: ' + weight(powder) + ' dry powder and ' + weight(powder / 3)
       + ' water. Powder per usable piece: ' + weight(powderPerPiece) + '.';
-    for (const [kg, name] of kits) {
+    for (const [index, [kg, name]] of kits.entries()) {
       const pack = kg * 1000;
       const count = Math.max(1, Math.ceil(powder / pack - Number.EPSILON * (powder / pack)));
       const left = Math.max(0, count * pack - powder);
@@ -40,6 +42,8 @@
       item.textContent = name + ' - ' + count + (count === 1 ? ' kit' : ' kits') +
         ', about ' + weight(left) + ' dry powder left. ';
       if (count <= 999999999) {
+        const subtotal = count * prices[index] / 100;
+        item.textContent += usd.format(subtotal) + ' total (' + usd.format(subtotal / targetPieces) + ' per piece). ';
         const link = document.createElement('a');
         const params = new URLSearchParams({
           interest: name, size: kg + 'kg kit', quantity: String(count), quote_source: 'plaster_calculator'
