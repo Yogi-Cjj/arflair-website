@@ -5,6 +5,8 @@ const fields=quoteForm.elements;
 const productOptions=new URLSearchParams(location.search);
 
 const inquirySourcePaths=new Map([
+  ['mica_collection','/collection-colorshift.html'],
+  ['paste_collection','/collection-pigment-pastes.html'],
   ['home_brand','/'],
   ['brand_resin','/private-label-resin.html'],
   ['deep_pour_collection','/collection-deep-pour-resin.html'],
