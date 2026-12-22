@@ -3,6 +3,9 @@
   if (!panel) return;
   const form = panel.querySelector('form');
   const {interest, quantity} = form.elements;
+  const target = form.elements.targetGrams;
+  const weightNote = panel.querySelector('[data-weight-note]');
+  const gramsFormat = new Intl.NumberFormat('en-US', {maximumFractionDigits: 1});
   const total = panel.querySelector('output');
   const count = panel.querySelector('[data-count]');
   const details = panel.querySelector('[data-link]');
@@ -28,14 +31,34 @@
     const item = goods.get(interest.selectedOptions[0].dataset.path);
     if (form.elements.size) form.elements.size.value = item.size;
     quantity.min = item.min;
+    if (target) {
+      const grams = Number(interest.selectedOptions[0].dataset.grams);
+      const requested = target.valueAsNumber;
+      const automatic = target.validity.valid && requested > 0;
+      quantity.readOnly = automatic;
+      if (automatic) {
+        const packs = Math.ceil(requested / grams);
+        const units = Math.max(item.min, packs);
+        quantity.value = String(units);
+        const extra = gramsFormat.format(units * grams - requested);
+        weightNote.textContent = (packs < item.min ? 'Minimum order applied. ' : '') +
+          gramsFormat.format(units * grams) + ' g total · ' + extra +
+          ' g left over. Clear the weight to edit quantity.';
+      } else {
+        weightNote.textContent = target.validity.valid
+          ? 'Enter a weight to calculate the order quantity, or leave blank to enter it yourself.'
+          : 'Enter 0.1 to 99,999,999 g in steps of 0.1 g.';
+      }
+    }
     count.textContent = 'Quantity (' + item.unit + ', min. ' + item.min + ')';
     details.href = item.product.href;
     details.textContent = item.product.textContent;
-    total.textContent = quantity.validity.valid
+    total.textContent = target && !target.validity.valid ? 'Check weight' : quantity.validity.valid
       ? dollars.format(item.cents * quantity.valueAsNumber / 100)
       : 'Enter a whole number from ' + item.min + ' to 999,999';
   }
   interest.addEventListener('change', update);
+  if (target) target.addEventListener('input', update);
   quantity.addEventListener('input', update);
   form.addEventListener('reset', () => requestAnimationFrame(update));
   window.addEventListener('pageshow', update);
