@@ -22,6 +22,11 @@ document.querySelectorAll('.estimate-fields').forEach(panel => {
     const total = ml >= 1000 ? format.format(ml / 1000) + ' L' : format.format(ml) + ' mL';
     output.textContent = 'Mixed epoxy before losses: ' + total +
       (coat && ml >= 10 ? ' (about ' + format.format(ml / 3785.411784) + ' US gal).' : '.');
+    if (!coat && panel.dataset.equalParts === 'true') {
+      const half = ml / 2;
+      const part = half.toLocaleString('en-US', {maximumSignificantDigits: 7});
+      output.textContent += ' For a 1:1 kit by volume, use ' + part + ' mL of Part A and ' + part + ' mL of Part B across all pours.';
+    }
   }
   panel.addEventListener('input', update);
   update();
