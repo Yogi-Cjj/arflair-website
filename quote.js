@@ -96,7 +96,9 @@ function updateProjectHint(){
       ? 'Describe the finished project, pieces per kit, tools, colors and instructions.'
       : originalHint;
 }
-if(prefill === privateType || ([kitProduct, 'Epoxy Resin Wholesale', 'Wholesale Clear UV Resin'].includes(prefill) && productOptions.get('project') === 'private-label')){
+const supportsBranding = [kitProduct, 'Epoxy Resin Wholesale', 'Wholesale Clear UV Resin'].includes(prefill)
+  || [...fields.product.options].some(o => o.value === prefill && o.dataset.privateLabel === 'yes');
+if(prefill === privateType || (supportsBranding && productOptions.get('project') === 'private-label')){
   fields.projecttype.value = privateType;
   fields.packaging.value = 'Private-label packaging';
 } else if(prefill === kitProduct){

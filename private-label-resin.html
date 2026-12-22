@@ -21,6 +21,11 @@
 .pl-grid .button{margin-top:9px}
 .pl-grid a:last-child{text-align:center;font-size:15px}
 .pl-brief{background:#faf7fd;border-radius:16px;padding:clamp(22px,4vw,46px);display:grid;gap:18px}
+#oem-counts:not([hidden]){display:grid;gap:16px}
+#oem-counts label{display:grid;gap:5px;font-weight:700;min-width:0}
+#oem-counts select,#oem-counts input{font:inherit;width:100%;min-width:0;border:1px solid #ae9aba;border-radius:8px;padding:10px;background:white;color:inherit}
+#oem-counts output{font-weight:700;color:#602696}
+#oem-counts [data-actions]:not([hidden]){display:flex;flex-wrap:wrap;align-items:center;gap:20px}
 .pl-brief ol{margin:0;padding-left:22px}
 .pl-brief li+li{margin-top:10px}
 .pl-page details{padding:18px 0;border-bottom:1px solid var(--line)}
@@ -34,10 +39,20 @@
 <div class="pl-intro"><div><p class="pl-tag">ArFlair &middot; Foshan, China</p>
 <h1>Private Label Epoxy Resin, UV Resin &amp; DIY Kits</h1>
 <p>ArFlair supplies private label epoxy resin, UV resin and craft kits from Foshan, China. Choose a product below, then send your pack size, first order quantity and sales market for a packaging and sample quote.</p>
-<a class="button" href="#product-options">Choose a product for your quote &darr;</a></div>
+<a class="button" href="#product-options">Choose a product for your quote &darr;</a><a href="#oem-plan">Estimate labels and cartons</a></div>
 <img src="assets/private-label-resin-v3-home-900-brandclean-official-logo-label-art-v1.webp" fetchpriority="high" alt="Private label and ArFlair resin jugs with a floral tray and ocean coasters"/></div>
 <section id="product-options"><h2>What goes in each retail box?</h2>
 <div class="pl-grid"><article><p class="pl-tag">Two-part sets</p><h3>Epoxy resin</h3><p class="pl-copy">Specify the application, mix ratio and fill of each bottle. For a jewelry line, the 1 kg reference kit pairs 500 g of resin with 500 g of hardener.</p><a href="collection-epoxy-resin.html">Compare epoxy kits</a><a class="button" href="quote.html?interest=Epoxy%20Resin%20Wholesale&amp;project=private-label&amp;quote_source=brand_resin#quote-form-title">Get an epoxy resin quote</a><a href="quote.html?interest=Epoxy%20Resin%20Wholesale&amp;project=private-label&amp;quote_source=brand_resin&amp;inquiry=sample#quote-form-title" aria-label="Ask about a private label Epoxy resin sample">Ask about a sample</a></article><article><p class="pl-tag">Single-component bottles</p><h3>UV resin</h3><p class="pl-copy">Choose a fill weight and bottle count. A 1 kg jug and two 500 g bottles hold the same amount but need different labels and cartons. Include the intended UV lamp and mold.</p><a href="collection-uv-resin.html">Compare UV packs</a><a class="button" href="quote.html?interest=Wholesale%20Clear%20UV%20Resin&amp;project=private-label&amp;quote_source=brand_resin#quote-form-title">Get a UV resin quote</a><a href="quote.html?interest=Wholesale%20Clear%20UV%20Resin&amp;project=private-label&amp;quote_source=brand_resin&amp;inquiry=sample#quote-form-title" aria-label="Ask about a private label UV resin sample">Ask about a sample</a></article><article><p class="pl-tag">Project-based kits</p><h3>DIY craft kits</h3><p class="pl-copy">Specify what one box should make. For a coaster kit, include the number of coasters, mold capacity, colors, tools and instruction language.</p><a href="custom-resin-diy-craft-kits.html">Plan kit contents</a><a class="button" href="quote.html?interest=Custom%20Resin%20DIY%20Craft%20Kits&amp;project=private-label&amp;quote_source=brand_resin#quote-form-title">Get a DIY kit quote</a><a href="quote.html?interest=Custom%20Resin%20DIY%20Craft%20Kits&amp;project=private-label&amp;quote_source=brand_resin&amp;inquiry=sample#quote-form-title" aria-label="Ask about a private label DIY craft kits sample">Ask about a sample</a></article></div></section>
+<section class="pl-brief" id="oem-plan"><h2>How many labels and cartons should I request?</h2>
+<p>Count one label per container. For resin kits, allow one carton per retail set. For <a href="collection-silicone-mold-making.html">remeltable mold maker</a>, count Blue and Teal pouches separately. A run of 100 Blue and 100 Teal pouches needs 200 labels across two designs.</p>
+<div id="oem-counts" hidden>
+<label>Pack format<select><option value="uv-pair" data-interest="Wholesale Clear UV Resin" data-pack="UV resin, 2 × 500 g">UV resin, 2 × 500 g</option><option value="uv-jug" data-interest="Wholesale Clear UV Resin" data-pack="UV resin, 1 × 1 kg">UV resin, 1 × 1 kg</option><option value="epoxy" data-interest="Epoxy Resin Wholesale" data-pack="Epoxy, 500 g A + 500 g B">Epoxy, 500 g A + 500 g B</option><option value="Blue" data-interest="16 oz Blue Reusable Mold Maker for Resin Trays &amp; Coasters" data-pack="Blue mold maker, 16 oz">Blue mold maker, 16 oz</option><option value="Teal" data-interest="16 oz Teal Remeltable Mold Maker for Resin Jewelry" data-pack="Teal mold maker, 16 oz">Teal mold maker, 16 oz</option></select></label>
+<label>Planned production quantity (retail sets or individual pouches)<input required type="number" min="1" max="999999" step="1" value="300"></label>
+<output aria-live="polite"></output>
+<div data-actions><a class="button">Request an OEM quote</a><a data-sample>Ask for a sample before production</a></div>
+</div>
+<p>These counts exclude spare labels and shipping cases. Sample requests include the planned production quantity for pricing. Confirm printing minimums, artwork fees and sample quantities with ArFlair.</p></section>
+<script defer src="oem-counts.js"></script>
 <section id="packing-example"><h2>How many labels do you need for 300 kg of UV resin?</h2><p>For 300 boxes of 1 kg each, the bottle count depends on how you split the resin. This example assumes one label per container and one carton per retail box.</p><ul><li><strong>One 1 kg jug per box</strong> &mdash; 300 jugs, 300 labels and 300 cartons.</li><li><strong>Two 500 g bottles per box</strong> &mdash; 600 bottles, 600 labels and 300 cartons.</li></ul><p>Both options contain 300 kg of resin. Ask for separate packaging and freight quotes because the carton dimensions can differ. The example quantity is illustrative. Confirm the minimum for your design.</p></section><section class="pl-brief"><h2>How to prepare a private label order</h2><ol>
 <li><strong>Define each pack.</strong> List the quantity per size, destination country and postal code. Specify whether you need bottle labels, printed cartons, inserts or all three.</li>
 <li><strong>Review a sample.</strong> Check the resin in the intended project. Review the label proof against the bottle size, net contents and instructions. For two-part kits, check that buyers can distinguish Part A from Part B.</li>
