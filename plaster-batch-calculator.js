@@ -11,7 +11,35 @@
   const usd = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' });
   const results = form.querySelector('#plaster-kit-results');
   const list = results.querySelector('ul');
+  const bestOrder = results.querySelector('[data-best-order]');
+
+  function lowestOrder(kgNeeded) {
+    // Replacing baseWeight copies of any other size with the same weight
+    // in the cheapest per-kg size never raises cost. Only test remainders.
+    const byCost = kits.map(([kg], i) => ({kg, i, cents: prices[i]}))
+      .sort((a, b) => a.cents * b.kg - b.cents * a.kg);
+    const [base, x, y] = byCost;
+    let best;
+    for (let a = 0; a < base.kg; a++) {
+      for (let b = 0; b < base.kg; b++) {
+        const otherKg = a * x.kg + b * y.kg;
+        const c = Math.max(0, Math.ceil((kgNeeded - otherKg) / base.kg));
+        const cents = a * x.cents + b * y.cents + c * base.cents;
+        const kg = otherKg + c * base.kg;
+        if (!best || cents < best.cents || (cents === best.cents && kg < best.kg)) {
+          const counts = [];
+          counts[base.i] = c;
+          counts[x.i] = a;
+          counts[y.i] = b;
+          best = {kg, cents, counts};
+        }
+      }
+    }
+    return best;
+  }
+
   function clearKits() {
+    bestOrder.replaceChildren();
     results.hidden = true;
     list.replaceChildren();
   }
@@ -34,9 +62,31 @@
     }
     output.textContent = 'Estimated batch: ' + weight(powder) + ' dry powder and ' + weight(powder / 3)
       + ' water. Powder per usable piece: ' + weight(powderPerPiece) + '.';
+    const kgNeeded = Math.ceil(powder / 1000 - Number.EPSILON * (powder / 1000));
+    if (kgNeeded > 999999999) {
+      output.textContent = 'Please use a smaller production run.';
+      return;
+    }
+    const best = lowestOrder(kgNeeded);
+    const sizes = kits.map(([kg], i) => best.counts[i] ? best.counts[i] + ' × ' + kg + ' kg' : '').filter(Boolean);
+    const pack = sizes.join(' + ');
+    const single = best.counts.findIndex(n => n > 0);
+    const total = best.counts.reduce((a, b) => a + b, 0);
+    const mixed = sizes.length > 1;
+    const bestLink = document.createElement('a');
+    bestLink.href = '/quote.html?' + new URLSearchParams({
+      interest: mixed ? 'Plaster Casting Powder Wholesale' : kits[single][1],
+      size: mixed ? pack : kits[single][0] + 'kg kit',
+      quantity: String(total), quote_source: 'plaster_calculator'
+    }) + '#quote-form-title';
+    bestLink.textContent = mixed ? 'Check mixed kit pricing' : 'Request this quote';
+    bestOrder.textContent = 'Lowest listed subtotal: ' + pack + ' for ' + usd.format(best.cents / 100)
+      + ' (' + usd.format(best.cents / 100 / targetPieces) + ' per piece). Estimated surplus: '
+      + weight(Math.max(0, best.kg * 1000 - powder)) + '. ';
+    bestOrder.append(bestLink);
     for (const [index, [kg, name]] of kits.entries()) {
       const pack = kg * 1000;
-      const count = Math.max(1, Math.ceil(powder / pack - Number.EPSILON * (powder / pack)));
+      const count = Math.ceil(kgNeeded / kg);
       const left = Math.max(0, count * pack - powder);
       const item = document.createElement('li');
       item.textContent = name + ' - ' + count + (count === 1 ? ' kit' : ' kits') +
