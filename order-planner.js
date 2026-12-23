@@ -27,6 +27,11 @@
     if (!item) return;
     option.value = item.key;
   }
+  const capacity = panel.querySelector('[data-capacity]');
+  if (capacity && location.hash === '#bookmark-order') {
+    const bookmark = interest.querySelector('option[data-path="silicone-bookmark-molds.html"]');
+    if (bookmark) bookmark.selected = true;
+  }
   function update() {
     const item = goods.get(interest.selectedOptions[0].dataset.path);
     if (form.elements.size) form.elements.size.value = item.size;
@@ -51,6 +56,13 @@
       }
     }
     count.textContent = 'Quantity (' + item.unit + ', min. ' + item.min + ')';
+    if (capacity) {
+      const cavities = Number(interest.selectedOptions[0].dataset.cavities);
+      capacity.hidden = !cavities || !quantity.validity.valid;
+      capacity.textContent = capacity.hidden ? '' : 'Up to ' +
+        gramsFormat.format(cavities * quantity.valueAsNumber) +
+        ' castings per pour with all cavities filled, before rejects.';
+    }
     details.href = item.product.href;
     details.textContent = item.product.textContent;
     total.textContent = target && !target.validity.valid ? 'Check weight' : quantity.validity.valid
