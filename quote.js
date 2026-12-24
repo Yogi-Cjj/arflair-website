@@ -86,7 +86,14 @@ const privateType = 'Private Label / OEM / ODM';
 const kitType = 'Custom DIY Kit Project';
 const kitProduct = 'Custom Resin DIY Craft Kits';
 const originalHint = fields.details.placeholder;
+const guideHints = new Map([
+  ['plaster_calculator', 'Describe the mold size, target finish and number of pieces you plan to cast.'],
+  ['clear_epoxy_yellowing_guide', 'Include cast dimensions, display conditions and when you noticed the tint.'],
+  ['silicone_mold_sticking_guide', 'Describe the shape, opening width, casting depth and where the piece catches.']
+]);
 function updateProjectHint(){
+  const sampleHint = fields.stage.value === 'Requesting samples' && fields.product.value === prefill
+    ? guideHints.get(productOptions.get('quote_source')) : null;
   const branded = fields.projecttype.value === privateType;
   fields.details.required = branded;
   document.querySelector('#quote-custom-required').hidden = !branded;
@@ -94,7 +101,7 @@ function updateProjectHint(){
     ? 'Describe the product, pack size, label artwork, target market and packaging needs.'
     : fields.projecttype.value === kitType
       ? 'Describe the finished project, pieces per kit, tools, colors and instructions.'
-      : originalHint;
+      : sampleHint || originalHint;
 }
 const supportsBranding = [kitProduct, 'Epoxy Resin Wholesale', 'Wholesale Clear UV Resin'].includes(prefill)
   || [...fields.product.options].some(o => o.value === prefill && o.dataset.privateLabel === 'yes');
@@ -114,9 +121,11 @@ fields.projecttype.addEventListener('change',()=>{
       : fields.projecttype.value === kitType ? 'Custom DIY kit packaging' : 'To be discussed';
   }
 });
-updateProjectHint();
 if(prefill && prefill !== privateType){const known=[...fields.product.options].find(o=>o.value.toLowerCase()===prefill.toLowerCase());if(known)fields.product.value=known.value;else{fields.product.value='Multiple Products / Custom Project';fields.details.value=prefill.slice(0,2500)}}
 if(productOptions.get('inquiry')==='sample')fields.stage.value='Requesting samples';
+updateProjectHint();
+fields.product.addEventListener('change', updateProjectHint);
+fields.stage.addEventListener('change', updateProjectHint);
 const requestedQuantity=productOptions.get('quantity');
 const exactQuantity=/^\d{1,9}$/.test(requestedQuantity)?Number(requestedQuantity):0;
 let requestedQuantityRange='';
