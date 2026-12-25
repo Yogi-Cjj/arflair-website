@@ -71,7 +71,8 @@ quoteForm.addEventListener('submit',e=>{e.preventDefault();if(!quoteForm.reportV
 document.querySelector('#quote-edit').addEventListener('click',()=>{ready.hidden=true;quoteForm.hidden=false;fields.product.focus();document.querySelector('.quote-form-heading').scrollIntoView({behavior:'smooth',block:'start'})});
 document.querySelector('#quote-download').addEventListener('click',()=>{if(!preparedBrief)return;const url=URL.createObjectURL(new Blob([preparedBrief],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='arflair-quote-request.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});
 const quoteInterestAliases=new Map([
-  ['10-Color Chameleon Mica Powder Set for Resin Art','Chameleon Powder for Resin Art, 3 g'],
+  ['10-Color Chameleon Mica Powder Set for Resin Art','10-Color Chameleon Mica Powder Set for Resin Art (10 × 3 g)'],
+  ['Chameleon Powder for Resin Art, 3 g','10-Color Chameleon Mica Powder Set for Resin Art (10 × 3 g)'],
   ['20-Color Chameleon Pigment Powder Set for Resin','20-Color Chameleon Mica Powder Set for Epoxy Resin'],
   ['Glow in the Dark Pigment Powder Set for Resin Art','Glow-in-the-Dark Pigment Powder Set for Resin'],
   ['Ocean Wave Epoxy Resin Pigment Set – 4 Colors','Ocean Wave Epoxy Resin Pigment Set, 4 × 50 mL'],
@@ -91,8 +92,15 @@ const guideHints = new Map([
   ['clear_epoxy_yellowing_guide', 'Include cast dimensions, display conditions and when you noticed the tint.'],
   ['silicone_mold_sticking_guide', 'Describe the shape, opening width, casting depth and where the piece catches.']
 ]);
+const buyerHints = new Map([
+  ['Wholesale Craft Pigment Powders', 'Describe your resin, desired finish, colors, quantity per color and delivery ZIP or postal code.'],
+  ['Wholesale Silicone Molds', 'List the mold designs, dimensions, casting material and quantity per design.'],
+  ['Custom Silicone Craft Molds', 'Include finished piece dimensions, cavity count, casting material and number of molds. Add a sketch or photo if available.'],
+  ['10-Color Chameleon Mica Powder Set for Resin Art (10 × 3 g)', 'Each set has 10 colors, 3 g each (30 g total). Include set count, preferred shades and delivery ZIP or postal code.'],
+  ['20-Color Chameleon Mica Powder Set for Epoxy Resin', 'Each set has 20 colors, 3 g each (60 g total). Include set count, preferred shades and delivery ZIP or postal code.']
+]);
 function updateProjectHint(){
-  const sampleHint = fields.stage.value === 'Requesting samples' && fields.product.value === prefill
+  const sampleHint = fields.stage.value === 'Requesting samples' && fields.product.value.toLowerCase() === prefill?.toLowerCase()
     ? guideHints.get(productOptions.get('quote_source')) : null;
   const branded = fields.projecttype.value === privateType;
   fields.details.required = branded;
@@ -101,7 +109,7 @@ function updateProjectHint(){
     ? 'Describe the product, pack size, label artwork, target market and packaging needs.'
     : fields.projecttype.value === kitType
       ? 'Describe the finished project, pieces per kit, tools, colors and instructions.'
-      : sampleHint || originalHint;
+      : sampleHint || buyerHints.get(fields.product.value) || originalHint;
 }
 const supportsBranding = [kitProduct, 'Epoxy Resin Wholesale', 'Wholesale Clear UV Resin'].includes(prefill)
   || [...fields.product.options].some(o => o.value === prefill && o.dataset.privateLabel === 'yes');
