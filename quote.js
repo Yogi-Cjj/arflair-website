@@ -95,6 +95,7 @@ const guideHints = new Map([
   ['silicone_mold_sticking_guide', 'Describe the shape, opening width, casting depth and where the piece catches.']
 ]);
 const buyerHints = new Map([
+  ['Reusable Silicone Bookmark Molds for Resin Casting', 'Include the finished bookmark length, width and thickness you need (mm or inches), sleeve size, set quantity and delivery postal code.'],
   ['Wholesale Craft Pigment Powders', 'Describe your resin, desired finish, colors, quantity per color and delivery ZIP or postal code.'],
   ['Wholesale Silicone Molds', 'List the mold designs, dimensions, casting material and quantity per design.'],
   ['Custom Silicone Craft Molds', 'Include finished piece dimensions, cavity count, casting material and number of molds. Add a sketch or photo if available.'],
