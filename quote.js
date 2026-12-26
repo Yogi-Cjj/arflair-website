@@ -61,7 +61,9 @@ const fileInput=document.querySelector('#quote-files');
 const fileList=document.querySelector('#quote-file-list');
 const fileError=document.querySelector('#quote-file-error');
 function quantityLabel(range){
-  return exactQuantity && requestedQuantityRange === range ? exactQuantity + ' ' + (quantityUnit || (exactQuantity === 1 ? 'set' : 'sets')) + ' (' + range + ')' : range;
+  if (!exactQuantity || requestedQuantityRange !== range) return range;
+  const exact = exactQuantity + ' ' + (quantityUnit || (exactQuantity === 1 ? 'set' : 'sets'));
+  return exact === range ? exact : exact + ' (' + range + ')';
 }
 function refreshSummary(){document.querySelector('#summary-product').textContent=fields.product.value||'Not selected yet';document.querySelector('#summary-quantity').textContent=quantityLabel(fields.quantity.value.trim())||'To be confirmed';document.querySelector('#summary-packaging').textContent=fields.packaging.value;}
 quoteForm.addEventListener('input',refreshSummary);quoteForm.addEventListener('change',refreshSummary);
