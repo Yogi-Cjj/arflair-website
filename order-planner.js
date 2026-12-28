@@ -27,6 +27,37 @@
     if (!item) return;
     option.value = item.key;
   }
+  const bestPanel = panel.querySelector('#plaster-best');
+  function comparePlaster(requested) {
+    const packs = Array.from(interest.options, option => ({
+      kg: Number(option.dataset.grams) / 1000,
+      ...goods.get(option.dataset.path)
+    })).sort((a,b) => a.cents/a.kg - b.cents/b.kg);
+    const [base, second, third] = packs;
+    // For integer kg packs, base.kg copies of any other size can be
+    // replaced by equal weight in the cheapest per-kg pack at no extra cost.
+    let best;
+    const need = Math.ceil(requested / 1000);
+    for (let j=0; j<base.kg; j++) {
+      for (let k=0; k<base.kg; k++) {
+        const otherKg = j*second.kg + k*third.kg;
+        const i = Math.max(0, Math.ceil((need-otherKg)/base.kg));
+        const cents = i*base.cents + j*second.cents + k*third.cents;
+        const kg = otherKg + i*base.kg;
+        if (!best || cents < best.cents || (cents === best.cents && kg < best.kg))
+          best = {cents, kg, counts:[i,j,k], total:i+j+k};
+      }
+    }
+    const sizes = packs.map((p,i) => best.counts[i] ? best.counts[i] + ' × ' + p.kg + ' kg' : '').filter(Boolean).join(' + ');
+    bestPanel.querySelector('p').textContent = sizes + ' = ' + best.kg + ' kg for ' +
+      dollars.format(best.cents/100) + '. Surplus: ' + gramsFormat.format(best.kg*1000-requested) + ' g.';
+    const url = new URL(form.action);
+    url.searchParams.set('quote_source', 'plaster_collection');
+    url.searchParams.set('interest', 'Plaster Casting Powder Wholesale');
+    url.searchParams.set('quantity', best.total);
+    url.searchParams.set('size', sizes + '. Dry powder target: ' + requested + ' g.');
+    bestPanel.querySelector('a').href = url.href;
+  }
   const capacity = panel.querySelector('[data-capacity]');
   if (capacity && location.hash === '#bookmark-order') {
     const bookmark = interest.querySelector('option[data-path="silicone-bookmark-molds.html"]');
@@ -40,6 +71,12 @@
       const grams = Number(interest.selectedOptions[0].dataset.grams);
       const requested = target.valueAsNumber;
       const automatic = target.validity.valid && requested > 0;
+      if (bestPanel) {
+        bestPanel.hidden = !automatic;
+        const kg = grams / 1000;
+        form.elements.size.value = kg + ' kg kit' + (automatic ? '. Dry powder target: ' + requested + ' g.' : '');
+        if (automatic) comparePlaster(requested);
+      }
       quantity.readOnly = automatic;
       if (automatic) {
         const packs = Math.ceil(requested / grams);
