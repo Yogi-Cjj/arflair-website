@@ -195,6 +195,20 @@ if (moldList && prefill === 'Wholesale Silicone Molds' && productOptions.get('qu
   perDesign.selected = true;
   fields.product.addEventListener('change', () => perDesign.remove(), {once:true});
 }
+if (productOptions.get('quote_source') === 'pigments_sourcing_guide') {
+  const code = (productOptions.get('shade_code') || '').trim().slice(0,40);
+  const grams = Number(productOptions.get('shade_grams'));
+  if (productOptions.get('single_shade') === 'yes' && grams >= 0.1 && grams <= 99999 && !exactQuantity) {
+    const weightOption = new Option(grams + ' g of one shade');
+    fields.quantity.add(weightOption);
+    weightOption.selected = true;
+    fields.product.addEventListener('change', () => weightOption.remove(), {once:true});
+    const reference = (productOptions.get('shade_reference') || '').slice(0,60);
+    fields.details.value = 'Single shade only. Target weight: ' + grams + ' g. Reference assortment: ' +
+      reference + '. Please confirm availability, minimum order, bulk price and sample options.';
+  }
+  if (code) fields.details.value += (fields.details.value ? '\n' : '') + 'Requested shade: ' + code;
+}
 const requestedSize=(productOptions.get('size')||'').trim().slice(0,120);
 if(requestedSize)fields.details.value+=(fields.details.value?'\n':'')+'Preferred size: '+requestedSize;
 refreshSummary();

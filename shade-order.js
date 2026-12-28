@@ -7,7 +7,7 @@
   function update() {
     const pack = interest.selectedOptions[0].dataset;
     const valid = demand.validity.valid && Number.isFinite(demand.valueAsNumber);
-    form.querySelector('button').disabled = !valid;
+    form.querySelectorAll('button[type=submit]').forEach(button => button.disabled = !valid);
     if (!valid) {
       size.value = quantity.value = '';
       result.textContent = 'Enter 0.1 to 99,999 g in steps of 0.1 g.';
@@ -20,6 +20,14 @@
       ' ' + (sets * pack.grams).toLocaleString('en-US') + ' g of that shade. Estimated goods subtotal ' +
       money.format(sets * Number(pack.cents) / 100) + ' before shipping, taxes or discounts.';
   }
+  form.addEventListener('formdata', event => {
+    const data = event.formData;
+    if (data.get('single_shade') !== 'yes') return;
+    data.delete('quantity');
+    data.delete('size');
+    data.set('shade_grams', demand.valueAsNumber);
+    data.set('shade_reference', interest.selectedOptions[0].dataset.label);
+  });
   form.addEventListener('input', update);
   form.addEventListener('change', update);
   window.addEventListener('pageshow', update);
