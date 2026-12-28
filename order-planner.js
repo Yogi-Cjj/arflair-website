@@ -56,6 +56,17 @@
       }
     }
     count.textContent = 'Quantity (' + item.unit + ', min. ' + item.min + ')';
+    const pouchStatus = panel.querySelector('[data-pouch-status]');
+    if (pouchStatus) {
+      const card = item.product.closest('article');
+      const stock = Array.from(card.querySelectorAll('dt')).find(el => el.textContent.trim() === 'STOCK')?.nextElementSibling?.textContent.trim();
+      const unavailable = stock === 'Out of stock';
+      count.textContent = 'Quantity (pouches, min. ' + item.min + ')';
+      pouchStatus.textContent = unavailable ? 'Out of stock. The subtotal is for planning only. Ask about restocking and samples.' : 'Confirm stock and freight for your quantity.';
+      form.querySelector('button[type=submit]').textContent = unavailable ? 'Check restock timing' : 'Request a quote';
+      form.elements.size.value = '16 oz (454 g)' + (unavailable ? '. Please confirm restock timing.' : '') +
+        (target.value && target.validity.valid ? ' Target material: ' + target.valueAsNumber + ' g.' : '');
+    }
     if (capacity) {
       const cavities = Number(interest.selectedOptions[0].dataset.cavities);
       capacity.hidden = !cavities || !quantity.validity.valid;
