@@ -76,4 +76,43 @@
   window.addEventListener('pageshow', update);
   update();
   form.hidden = false;
+  const list = panel.querySelector('#mold-list');
+  if (!list) return;
+  const basket = list.querySelector('#mold-basket');
+  const rows = basket.querySelector('ul');
+  const selected = new Map();
+  const save = list.querySelector('#save-design');
+  function renderList() {
+    rows.replaceChildren();
+    basket.hidden = !selected.size;
+    let cents = 0;
+    const lines = [];
+    for (const [item, n] of selected) {
+      const line = item.product.textContent.trim() + ' — ' + n + ' ' + item.unit;
+      lines.push(line);
+      cents += item.cents * n;
+      const row = document.createElement('li');
+      row.style.cssText = 'display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 0;border-bottom:1px solid #ded4eb';
+      const remove = document.createElement('button');
+      remove.type = 'button';
+      remove.style.width = 'auto';
+      remove.textContent = 'Remove';
+      remove.setAttribute('aria-label', 'Remove ' + item.product.textContent);
+      remove.onclick = () => { selected.delete(item); renderList(); save.focus(); };
+      row.append(line + ' · ' + dollars.format(item.cents * n / 100), remove);
+      rows.append(row);
+    }
+    list.querySelector('#mold-sum').textContent = 'Estimated subtotal: ' + dollars.format(cents / 100);
+    const url = new URL(form.action);
+    url.searchParams.set('quote_source', form.elements.quote_source.value);
+    url.searchParams.set('interest', 'Wholesale Silicone Molds');
+    url.searchParams.set('mold_list', lines.join('\n'));
+    list.querySelector('#mold-request').href = url.href;
+  }
+  save.onclick = () => {
+    if (!form.reportValidity()) return;
+    selected.set(goods.get(interest.selectedOptions[0].dataset.path), quantity.valueAsNumber);
+    renderList();
+  };
+  list.hidden = false;
 })();

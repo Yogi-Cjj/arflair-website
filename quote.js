@@ -177,6 +177,14 @@ const depthMm = Number(productOptions.get('depth_mm'));
 if (depthMm >= 0.01 && depthMm <= 10000 && ['casting_collection','deep_pour_collection'].includes(productOptions.get('quote_source'))) {
   fields.details.value += (fields.details.value ? '\n' : '') + 'Planned depth per layer for review: ' + depthMm + ' mm';
 }
+const moldList = productOptions.get('mold_list');
+if (moldList && prefill === 'Wholesale Silicone Molds' && productOptions.get('quote_source') === 'silicone_mold_sourcing_guide') {
+  fields.details.value = 'Please quote each design separately and confirm freight.\n' + moldList.slice(0, 1200);
+  const perDesign = new Option('See quantities by design below');
+  fields.quantity.add(perDesign);
+  perDesign.selected = true;
+  fields.product.addEventListener('change', () => perDesign.remove(), {once:true});
+}
 const requestedSize=(productOptions.get('size')||'').trim().slice(0,120);
 if(requestedSize)fields.details.value+=(fields.details.value?'\n':'')+'Preferred size: '+requestedSize;
 refreshSummary();
