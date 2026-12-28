@@ -173,6 +173,16 @@ if(exactQuantity>0){
     fields.quantity.addEventListener('change',()=>{requestedQuantityRange=''});
   }
 }
+if (productOptions.get('quote_source') === 'casting_collection') {
+  const ml = Number(productOptions.get('piece_ml'));
+  const pieces = Number(productOptions.get('pieces'));
+  const total = ml * pieces;
+  if (ml >= 0.001 && Number.isSafeInteger(pieces) && pieces > 0 && total <= Number.MAX_SAFE_INTEGER) {
+    fields.details.value += (fields.details.value ? '\n' : '') + 'Project: ' + pieces + ' pieces at ' + ml +
+      ' mL each. Mixed epoxy before losses: ' + total.toLocaleString('en-US', {maximumFractionDigits:3}) +
+      ' mL. Please confirm mixed volume per set and sets needed for this project.';
+  }
+}
 const depthMm = Number(productOptions.get('depth_mm'));
 if (depthMm >= 0.01 && depthMm <= 10000 && ['casting_collection','deep_pour_collection'].includes(productOptions.get('quote_source'))) {
   fields.details.value += (fields.details.value ? '\n' : '') + 'Planned depth per layer for review: ' + depthMm + ' mm';

@@ -32,3 +32,39 @@ document.querySelectorAll('.estimate-fields').forEach(panel => {
   update();
   panel.hidden = false;
 });
+
+;(() => {
+  const control = document.querySelector('#attach-cast');
+  if (!control) return;
+  const check = control.querySelector('input');
+  const panel = document.querySelector('#resin-estimate .estimate-fields');
+  const [volume, pieces] = panel.querySelectorAll('input');
+  const form = document.querySelector('[data-order-planner] form');
+  const preview = form.querySelector('#cast-preview');
+  function sync() {
+    const ml = volume.valueAsNumber * pieces.valueAsNumber;
+    const valid = volume.validity.valid && pieces.validity.valid &&
+      ml >= 0.001 && ml <= Number.MAX_SAFE_INTEGER;
+    preview.hidden = !check.checked;
+    preview.textContent = valid ? 'Project attached: ' + panel.querySelector('output').textContent +
+      ' The order quantity is entered separately.' : 'Check the project volume and piece count above.';
+    return valid;
+  }
+  form.addEventListener('submit', event => {
+    if (check.checked && !sync()) {
+      event.preventDefault();
+      (volume.validity.valid ? pieces : volume).focus();
+    }
+  });
+  form.addEventListener('formdata', event => {
+    if (check.checked && sync()) {
+      event.formData.set('piece_ml', volume.value);
+      event.formData.set('pieces', pieces.value);
+    }
+  });
+  check.addEventListener('change', sync);
+  panel.addEventListener('input', sync);
+  window.addEventListener('pageshow', sync);
+  control.hidden = false;
+  sync();
+})();
