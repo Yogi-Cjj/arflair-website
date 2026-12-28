@@ -5,6 +5,8 @@ const fields=quoteForm.elements;
 const productOptions=new URLSearchParams(location.search);
 
 const inquirySourcePaths=new Map([
+  ['sphere_guide','/journal/epoxy-or-uv.html'],
+  ['sculpture_guide','/journal/epoxy-or-uv.html'],
   ['mica_collection','/collection-colorshift.html'],
   ['paste_collection','/collection-pigment-pastes.html'],
   ['home_brand','/'],
@@ -90,6 +92,8 @@ const kitType = 'Custom DIY Kit Project';
 const kitProduct = 'Custom Resin DIY Craft Kits';
 const originalHint = fields.details.placeholder;
 const guideHints = new Map([
+  ['sphere_guide', 'Include the sphere diameter, mold count, inserts and workshop temperature.'],
+  ['sculpture_guide', 'Include the thickest section, smallest feature, mold material and piece count.'],
   ['plaster_calculator', 'Describe the mold size, target finish and number of pieces you plan to cast.'],
   ['clear_epoxy_yellowing_guide', 'Include cast dimensions, display conditions and when you noticed the tint.'],
   ['silicone_mold_sticking_guide', 'Describe the shape, opening width, casting depth and where the piece catches.']
