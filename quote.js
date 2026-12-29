@@ -43,6 +43,7 @@ const inquirySourcePaths=new Map([
   ['candle_dye_collection','/collection-candle-dye.html'],
   ['new_arrivals_collection','/collection-new-arrivals.html'],
   ['pigments_sourcing_guide','/collection-colors-pigments.html'],
+  ['uv_250g','/uv-resin-250g.html'],
   ['uv_sourcing_guide','/collection-uv-resin.html'],
   ['silicone_mold_sourcing_guide','/collection-silicone-molds.html'],
   ['candle_dye_product','/candle-dye-24-color-set.html'],
@@ -209,6 +210,6 @@ if (productOptions.get('quote_source') === 'pigments_sourcing_guide') {
   if (code) fields.namedItem("message").value += (fields.namedItem("message").value ? '\n' : '') + 'Requested shade: ' + code;
 }
 const requestedSize=(productOptions.get('size')||'').trim().slice(0,120);
-if(requestedSize)fields.namedItem("message").value+=(fields.namedItem("message").value?'\n':'')+'Preferred size: '+requestedSize;
+if(requestedSize)fields.namedItem("message").value+=(fields.namedItem("message").value?'\n':'')+(productOptions.get('quote_source')==='uv_250g'?'Sample request: ':'Preferred size: ')+requestedSize;
 refreshSummary();
 if (fields.quantity.value || productOptions.has('inquiry') || productOptions.has('project')) quoteForm.querySelector('details').open = true;
