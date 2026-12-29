@@ -50,7 +50,9 @@
 
   form.addEventListener('submit', event => {
     event.preventDefault();
-    const trialPowder = form.elements.namedItem('powder').valueAsNumber;
+    const trialWeight = form.elements.namedItem('powder').valueAsNumber;
+    const combined = form.elements.namedItem('basis').value === 'combined';
+    const trialPowder = combined ? trialWeight * 0.75 : trialWeight;
     const usablePieces = form.elements.namedItem('yield').valueAsNumber;
     const targetPieces = form.elements.namedItem('target').valueAsNumber;
     const powderPerPiece = trialPowder / usablePieces;
@@ -60,7 +62,7 @@
       output.textContent = 'Enter a powder weight and piece counts that can be calculated.';
       return;
     }
-    output.textContent = 'Estimated batch: ' + weight(powder) + ' dry powder and ' + weight(powder / 3)
+    output.textContent = (combined ? 'Trial dry powder: ' + weight(trialPowder) + '. ' : '') + 'Estimated batch: ' + weight(powder) + ' dry powder and ' + weight(powder / 3)
       + ' water. Powder per usable piece: ' + weight(powderPerPiece) + '.';
     const kgNeeded = Math.ceil(powder / 1000 - Number.EPSILON * (powder / 1000));
     if (kgNeeded > 999999999) {
