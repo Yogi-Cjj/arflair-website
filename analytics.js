@@ -126,20 +126,9 @@
     startedForms.add(form);
     track('inquiry_start',{form_id:form.id,...attribution});
   });
-  document.addEventListener('submit',event=>{
-    const form=event.target;
-    if(!formIds.has(form.id)||!form.checkValidity())return;
-    setTimeout(()=>{
-      const previewId={
-        'home-quote-form':'home-quote-ready',
-        'product-quote-form':'product-quote-preview',
-        'quote-request-form':'quote-ready'
-      }[form.id];
-      const preview=previewId?document.getElementById(previewId):null;
-      const ready=preview?!preview.hidden:!!document.querySelector('#form-status a[href^="https://wa.me/"], #form-status a[href^="https://api.whatsapp.com/send/"]');
-      if(ready)track('inquiry_preview',{form_id:form.id,...attribution});
-    },0);
-  },true);
+  document.addEventListener('inquiry-saved',event=>{
+    if(formIds.has(event.detail))track('generate_lead',{form_id:event.detail,...attribution});
+  });
   document.addEventListener('click',event=>{
     const link=event.target.closest('a[href]');
     if(link){

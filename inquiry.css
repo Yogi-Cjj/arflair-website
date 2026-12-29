@@ -1,0 +1,13 @@
+form[data-direct] .direct-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;text-align:left}
+form[data-direct] .direct-grid label{display:grid;align-content:start;gap:7px;min-width:0;font-weight:600;font-size:14px;line-height:1.45;color:#282138}
+form[data-direct] .direct-grid :is(input,textarea,select){box-sizing:border-box;width:100%;min-width:0;font:inherit;font-size:16px;font-weight:400;line-height:1.45;padding:10px;background:#fff;color:#251e32;border:1px solid #cfc5de;border-radius:6px;min-height:46px;height:auto}
+form[data-direct] .direct-grid textarea{min-height:100px;resize:vertical}
+.direct-grid .wide{grid-column:1/-1}
+form[data-direct] details{margin:16px 0;text-align:left;color:#392159}
+form[data-direct] summary{cursor:pointer;font-weight:600;font-size:15px;padding:8px 0}
+form[data-direct] button[type=submit]{width:100%;margin:6px 0}
+form[data-direct] button:disabled{cursor:wait;opacity:.7}
+form[data-direct] .direct-note,form[data-direct] [role=status]{font-size:14px;line-height:1.55;margin:10px 0;color:#514865;overflow-wrap:anywhere}
+form[data-direct] .direct-note a,.direct-email{text-decoration:underline;overflow-wrap:anywhere}
+form[data-direct] [role=status]:not(:empty){font-weight:700;background:white;padding:12px}
+@media(max-width:600px){form[data-direct] .direct-grid{grid-template-columns:minmax(0,1fr);gap:12px}}

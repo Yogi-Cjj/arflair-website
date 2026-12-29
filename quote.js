@@ -1,6 +1,6 @@
-(()=>{if(document.getElementById('arflair-analytics'))return;const tag=document.createElement('script');tag.id='arflair-analytics';tag.async=true;tag.src='/analytics.js?v=20261210-candle-dye-bleeding';document.head.append(tag)})();
+(()=>{if(document.getElementById('arflair-analytics'))return;const tag=document.createElement('script');tag.id='arflair-analytics';tag.async=true;tag.src='/analytics.js?v=direct1229';document.head.append(tag)})();
 const quoteForm=document.querySelector('#quote-request-form');
-const ready=document.querySelector('#quote-ready');
+
 const fields=quoteForm.elements;
 const productOptions=new URLSearchParams(location.search);
 
@@ -58,10 +58,6 @@ function quoteSourcePath(){
     ?referrer.pathname
     :location.pathname;
 }
-let references=[],preparedBrief='';
-const fileInput=document.querySelector('#quote-files');
-const fileList=document.querySelector('#quote-file-list');
-const fileError=document.querySelector('#quote-file-error');
 function quantityLabel(range){
   if (!exactQuantity || requestedQuantityRange !== range) return range;
   const exact = exactQuantity + ' ' + (quantityUnit || (exactQuantity === 1 ? 'set' : 'sets'));
@@ -69,11 +65,6 @@ function quantityLabel(range){
 }
 function refreshSummary(){document.querySelector('#summary-product').textContent=fields.product.value||'Not selected yet';document.querySelector('#summary-quantity').textContent=quantityLabel(fields.quantity.value.trim())||'To be confirmed';document.querySelector('#summary-packaging').textContent=fields.packaging.value;}
 quoteForm.addEventListener('input',refreshSummary);quoteForm.addEventListener('change',refreshSummary);
-function renderFiles(){fileList.replaceChildren();references.forEach((file,index)=>{const li=document.createElement('li'),name=document.createElement('span'),remove=document.createElement('button');name.textContent=file.name+' · '+(file.size/1024/1024<.1?Math.ceil(file.size/1024)+' KB':(file.size/1024/1024).toFixed(1)+' MB');remove.type='button';remove.textContent='×';remove.setAttribute('aria-label','Remove '+file.name);remove.addEventListener('click',()=>{references.splice(index,1);renderFiles()});li.append(name,remove);fileList.append(li)});}
-fileInput.addEventListener('change',()=>{const errors=[];for(const file of fileInput.files){if(!/\.(png|jpe?g|webp|pdf)$/i.test(file.name)){errors.push(file.name+': choose a PNG, JPG, WebP or PDF file.');continue}if(file.size>10*1024*1024){errors.push(file.name+': the maximum file size is 10 MB.');continue}if(references.some(f=>f.name===file.name&&f.size===file.size))continue;if(references.length>=5){errors.push('You can prepare up to 5 reference files.');continue}references.push(file)}fileError.textContent=errors.join(' ');fileInput.value='';renderFiles()});
-quoteForm.addEventListener('submit',e=>{e.preventDefault();if(!quoteForm.reportValidity())return;const data=new FormData(quoteForm);const value=k=>String(data.get(k)||'').trim();const lines=["Hi ArFlair, I'd like to request a quote.",'Website inquiry: '+quoteSourcePath(),'','CONTACT','Name: '+value('name'),'Company / brand: '+(value('company')||'Not specified'),'Email: '+value('email'),'WhatsApp / phone: '+(value('phone')||'Not specified'),'Country / region: '+value('country'),'','PROJECT','Inquiry type: '+value('projecttype'),'Product: '+value('product'),'Estimated quantity: '+quantityLabel(value('quantity')),'Packaging: '+value('packaging'),'Project stage: '+value('stage'),'Delivery destination: '+(value('destination')||'To be discussed'),'Target timeline: '+(value('timeline')||'To be discussed')];if(value('details'))lines.push('','Additional details:',value('details'));if(value('reference'))lines.push('','Reference link: '+value('reference'));if(references.length)lines.push('','Reference files to attach in chat:',...references.map(f=>'• '+f.name));if(data.has('confidentiality'))lines.push('','Please discuss confidentiality with me before I share design files.');lines.push('','Please advise on suitable products, quotation details and sample options.');preparedBrief=lines.join('\n');document.querySelector('#quote-brief-preview').value=preparedBrief;document.querySelector('#quote-whatsapp-link').href='https://api.whatsapp.com/send/?phone=8618022093149&type=phone_number&app_absent=0&lang=en&text='+encodeURIComponent(preparedBrief);document.querySelector('#quote-email-link').href='mailto:sales@arflairresin.com?subject='+encodeURIComponent('ArFlair quote request: '+(value('product')||'resin project'))+'&body='+encodeURIComponent(preparedBrief);document.querySelector('#quote-attachment-reminder').textContent=references.length?'Remember to attach '+references.length+' reference file'+(references.length===1?'':'s')+' in WhatsApp. Your files have not been uploaded.':'Your request has not been sent. Choose WhatsApp or email, then complete the send step.';quoteForm.hidden=true;ready.hidden=false;ready.focus();ready.scrollIntoView({behavior:'smooth',block:'start'});});
-document.querySelector('#quote-edit').addEventListener('click',()=>{ready.hidden=true;quoteForm.hidden=false;fields.product.focus();document.querySelector('.quote-form-heading').scrollIntoView({behavior:'smooth',block:'start'})});
-document.querySelector('#quote-download').addEventListener('click',()=>{if(!preparedBrief)return;const url=URL.createObjectURL(new Blob([preparedBrief],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='arflair-quote-request.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});
 const quoteInterestAliases=new Map([
   ['10-Color Chameleon Mica Powder Set for Resin Art','10-Color Chameleon Mica Powder Set for Resin Art (10 × 3 g)'],
   ['Chameleon Powder for Resin Art, 3 g','10-Color Chameleon Mica Powder Set for Resin Art (10 × 3 g)'],
@@ -90,7 +81,7 @@ const prefill=quoteInterestAliases.get(interest) || interest;
 const privateType = 'Private Label / OEM / ODM';
 const kitType = 'Custom DIY Kit Project';
 const kitProduct = 'Custom Resin DIY Craft Kits';
-const originalHint = fields.details.placeholder;
+const originalHint = fields.namedItem("message").placeholder;
 const guideHints = new Map([
   ['sphere_guide', 'Include the sphere diameter, mold count, inserts and workshop temperature.'],
   ['sculpture_guide', 'Include the thickest section, smallest feature, mold material and piece count.'],
@@ -110,9 +101,8 @@ function updateProjectHint(){
   const sampleHint = fields.stage.value === 'Requesting samples' && fields.product.value.toLowerCase() === prefill?.toLowerCase()
     ? guideHints.get(productOptions.get('quote_source')) : null;
   const branded = fields.projecttype.value === privateType;
-  fields.details.required = branded;
-  document.querySelector('#quote-custom-required').hidden = !branded;
-  fields.details.placeholder = branded
+
+  fields.namedItem("message").placeholder = branded
     ? 'Describe the product, pack size, label artwork, target market and packaging needs.'
     : fields.projecttype.value === kitType
       ? 'Describe the finished project, pieces per kit, tools, colors and instructions.'
@@ -136,7 +126,7 @@ fields.projecttype.addEventListener('change',()=>{
       : fields.projecttype.value === kitType ? 'Custom DIY kit packaging' : 'To be discussed';
   }
 });
-if(prefill && prefill !== privateType){const known=[...fields.product.options].find(o=>o.value.toLowerCase()===prefill.toLowerCase());if(known)fields.product.value=known.value;else{fields.product.value='Multiple Products / Custom Project';fields.details.value=prefill.slice(0,2500)}}
+if(prefill && prefill !== privateType){const known=[...fields.product.options].find(o=>o.value.toLowerCase()===prefill.toLowerCase());if(known)fields.product.value=known.value;else{fields.product.value='Multiple Products / Custom Project';fields.namedItem("message").value=prefill.slice(0,2500)}}
 if(productOptions.get('inquiry')==='sample')fields.stage.value='Requesting samples';
 updateProjectHint();
 fields.product.addEventListener('change', updateProjectHint);
@@ -182,18 +172,18 @@ if (productOptions.get('quote_source') === 'casting_collection') {
   const pieces = Number(productOptions.get('pieces'));
   const total = ml * pieces;
   if (ml >= 0.001 && Number.isSafeInteger(pieces) && pieces > 0 && total <= Number.MAX_SAFE_INTEGER) {
-    fields.details.value += (fields.details.value ? '\n' : '') + 'Project: ' + pieces + ' pieces at ' + ml +
+    fields.namedItem("message").value += (fields.namedItem("message").value ? '\n' : '') + 'Project: ' + pieces + ' pieces at ' + ml +
       ' mL each. Mixed epoxy before losses: ' + total.toLocaleString('en-US', {maximumFractionDigits:3}) +
       ' mL. Please confirm mixed volume per set and sets needed for this project.';
   }
 }
 const depthMm = Number(productOptions.get('depth_mm'));
 if (depthMm >= 0.01 && depthMm <= 10000 && ['casting_collection','deep_pour_collection'].includes(productOptions.get('quote_source'))) {
-  fields.details.value += (fields.details.value ? '\n' : '') + 'Planned depth per layer for review: ' + depthMm + ' mm';
+  fields.namedItem("message").value += (fields.namedItem("message").value ? '\n' : '') + 'Planned depth per layer for review: ' + depthMm + ' mm';
 }
 const moldList = productOptions.get('mold_list');
 if (moldList && prefill === 'Wholesale Silicone Molds' && productOptions.get('quote_source') === 'silicone_mold_sourcing_guide') {
-  fields.details.value = 'Please quote each design separately and confirm freight.\n' + moldList.slice(0, 1200);
+  fields.namedItem("message").value = 'Please quote each design separately and confirm freight.\n' + moldList.slice(0, 1200);
   const perDesign = new Option('See quantities by design below');
   fields.quantity.add(perDesign);
   perDesign.selected = true;
@@ -208,11 +198,11 @@ if (productOptions.get('quote_source') === 'pigments_sourcing_guide') {
     weightOption.selected = true;
     fields.product.addEventListener('change', () => weightOption.remove(), {once:true});
     const reference = (productOptions.get('shade_reference') || '').slice(0,60);
-    fields.details.value = 'Single shade only. Target weight: ' + grams + ' g. Reference assortment: ' +
+    fields.namedItem("message").value = 'Single shade only. Target weight: ' + grams + ' g. Reference assortment: ' +
       reference + '. Please confirm availability, minimum order, bulk price and sample options.';
   }
-  if (code) fields.details.value += (fields.details.value ? '\n' : '') + 'Requested shade: ' + code;
+  if (code) fields.namedItem("message").value += (fields.namedItem("message").value ? '\n' : '') + 'Requested shade: ' + code;
 }
 const requestedSize=(productOptions.get('size')||'').trim().slice(0,120);
-if(requestedSize)fields.details.value+=(fields.details.value?'\n':'')+'Preferred size: '+requestedSize;
+if(requestedSize)fields.namedItem("message").value+=(fields.namedItem("message").value?'\n':'')+'Preferred size: '+requestedSize;
 refreshSummary();

@@ -1,4 +1,4 @@
-(()=>{if(document.getElementById('arflair-analytics'))return;const tag=document.createElement('script');tag.id='arflair-analytics';tag.async=true;tag.src='/analytics.js?v=20261203-plaster-events';document.head.append(tag)})();
+(()=>{if(document.getElementById('arflair-analytics'))return;const tag=document.createElement('script');tag.id='arflair-analytics';tag.async=true;tag.src='/analytics.js?v=direct1229';document.head.append(tag)})();
 const escapeHTML=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const params=new URLSearchParams(location.search);
 const menu=document.querySelector('.shop-menu');
@@ -11,7 +11,7 @@ menu.addEventListener('keydown',e=>{if(e.key==='Escape'){menu.open=false;menu.qu
 document.addEventListener('click',e=>{if(!menu.contains(e.target))menu.open=false});
 menu.querySelectorAll('a,button').forEach(el=>el.addEventListener('click',()=>{menu.open=false}));
 const inquiry=document.querySelector('#inquiry');
-function openInquiry(interest){const select=inquiry.querySelector('select');if(![...select.options].some(o=>o.value===interest))select.add(new Option(interest,interest));select.value=interest;document.querySelector('#form-status').textContent='';inquiry.showModal()}
+function openInquiry(interest){const select=inquiry.querySelector('select');if(![...select.options].some(o=>o.value===interest))select.add(new Option(interest,interest));select.value=interest;inquiry.showModal()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-inquiry]');if(b)openInquiry(b.dataset.inquiry)});
 document.querySelectorAll('.close').forEach(b=>b.addEventListener('click',()=>b.closest('dialog').close()));
 document.querySelectorAll('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}}));
@@ -19,11 +19,11 @@ document.querySelector('#privacy').addEventListener('click',()=>document.querySe
 document.querySelector('#open-product-search').addEventListener('click',()=>{document.querySelector('#product-search-dialog').showModal();document.querySelector('#header-search-input').focus()});
 document.querySelector('#header-search-form').addEventListener('submit',e=>{e.preventDefault();location.href='/?q='+encodeURIComponent(document.querySelector('#header-search-input').value.trim())+'#collection'});
 document.querySelectorAll('[data-nav-dialog]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();document.querySelector('#'+a.dataset.navDialog+'-dialog').showModal()}));
-const inquiryForm=document.querySelector('#inquiry-form');
-inquiryForm.querySelector('.form-intro').textContent='Prepare your project details, then review and send the message to our sales team in WhatsApp.';
-inquiryForm.querySelector('button[type="submit"]').textContent='Prepare WhatsApp inquiry →';
-function prepareWhatsAppInquiry(e){e.preventDefault();const data=new FormData(e.currentTarget);const brief='Hi ArFlair, I would like to discuss a project.\n\n'+[...data].map(([key,value])=>key.toUpperCase()+': '+String(value).trim()).join('\n')+'\n\nPlease advise on quotation and sample options.';const link=document.createElement('a');link.href='https://api.whatsapp.com/send/?phone=8618022093149&type=phone_number&app_absent=0&lang=en&text='+encodeURIComponent(brief);link.target='_blank';link.rel='noopener noreferrer';link.textContent='Open WhatsApp →';const status=document.querySelector('#form-status');status.replaceChildren('Your message is ready. ',link,' Review it in WhatsApp and tap Send.');}
-inquiryForm.addEventListener('submit',prepareWhatsAppInquiry);
+
+
+
+
+
 const grid=document.querySelector('#journal-grid');
 if(grid){
  const input=document.querySelector('#journal-search'),filters=[...document.querySelectorAll('[data-journal-category]')],count=document.querySelector('#journal-count'),pagination=document.querySelector('#journal-pagination');
