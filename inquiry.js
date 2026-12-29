@@ -26,10 +26,13 @@
       data.source = location.pathname;
       if (form.id === 'quote-request-form' && typeof quoteSourcePath === 'function') {
         data.source = quoteSourcePath() || location.pathname;
+        data.quantity = document.getElementById('summary-quantity')?.textContent || data.quantity;
       }
       if (form.id === 'product-quote-form') {
         data.size = document.querySelector('.size-options input:checked')?.value || '';
       }
+      const controls = [...form.querySelectorAll('input, select, textarea')].filter(el => !el.disabled);
+      controls.forEach(el => el.disabled = true);
       submit.disabled = true;
       submit.textContent = 'Sending…';
       status.textContent = '';
@@ -53,7 +56,7 @@
         submit.textContent = 'Send Inquiry';
         notify(err.message === 'invalid' ? 'Check your email address, product and message, then try again.' :
           'We could not confirm receipt. Please retry or email sales@arflairresin.com directly.', true);
-      } finally { clearTimeout(timer); }
+      } finally { clearTimeout(timer); controls.forEach(el => el.disabled = false); }
     });
     submit.disabled = false;
   }

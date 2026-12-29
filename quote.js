@@ -59,7 +59,7 @@ function quoteSourcePath(){
     :location.pathname;
 }
 function quantityLabel(range){
-  if (!exactQuantity || requestedQuantityRange !== range) return range;
+  if (!exactQuantity || !requestedQuantityRange || requestedQuantityRange !== range) return range;
   const exact = exactQuantity + ' ' + (quantityUnit || (exactQuantity === 1 ? 'set' : 'sets'));
   return exact === range ? exact : exact + ' (' + range + ')';
 }
@@ -161,8 +161,13 @@ syncMoldQuantities();
 if(exactQuantity>0){
   const range=[...fields.quantity.options].reverse()
     .find(option=>option.dataset.minQuantity && exactQuantity>=Number(option.dataset.minQuantity));
-  if(range){
-    requestedQuantityRange=range.value;
+  if(!range && !quantityUnit){
+      const custom = new Option(exactQuantity + (exactQuantity===1?' set':' sets'));
+      fields.quantity.add(custom);
+      fields.quantity.value = custom.value;
+    }
+    if(range){
+      requestedQuantityRange=range.value;
     fields.quantity.value=range.value;
     fields.quantity.addEventListener('change',()=>{requestedQuantityRange=''});
   }
@@ -206,3 +211,4 @@ if (productOptions.get('quote_source') === 'pigments_sourcing_guide') {
 const requestedSize=(productOptions.get('size')||'').trim().slice(0,120);
 if(requestedSize)fields.namedItem("message").value+=(fields.namedItem("message").value?'\n':'')+'Preferred size: '+requestedSize;
 refreshSummary();
+if (fields.quantity.value || productOptions.has('inquiry') || productOptions.has('project')) quoteForm.querySelector('details').open = true;
