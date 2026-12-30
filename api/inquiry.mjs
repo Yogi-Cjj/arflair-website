@@ -15,9 +15,9 @@ async function notifySales(id, createdAt, record) {
     console.warn('Notification not reserved',id,e.name);
     return;
   }
-  const host = process.env.ZOHO_SMTP_HOST === 'smtp.zoho.com' ? 'smtp.zoho.com' : 'smtppro.zoho.com';
+  const host = process.env.ZOHO_SMTP_HOST === 'smtppro.zoho.com' ? 'smtppro.zoho.com' : 'smtp.zoho.com';
   const transport = nodemailer.createTransport({
-    host, port:465, secure:true, auth:{user:sales,pass:process.env.ZOHO_APP_PASSWORD.trim()},
+    host, port:465, secure:true, auth:{user:sales,pass:process.env.ZOHO_APP_PASSWORD.replace(/\s/g,'')},
     connectionTimeout:8000,greetingTimeout:8000,socketTimeout:12000,
     disableFileAccess:true,disableUrlAccess:true
   });
