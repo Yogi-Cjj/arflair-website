@@ -22,3 +22,13 @@
 .quote-ready textarea {
   font-size: 16px;
 }
+
+.quote-services p{font-size:14px;line-height:1.55;color:#514865}
+.quote-services p a{color:#653099;text-decoration:underline}
+#quote-request-form .direct-grid :is(input:not([type=checkbox]),select,textarea){font-size:16px;line-height:1.45}
+#quote-request-form .direct-grid textarea{min-height:122px}
+.buyer-tools{font-size:14px;color:#514865}
+.buyer-tools div{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.buyer-tools button{font:inherit;font-weight:600;border:1px solid #cebce2;border-radius:6px;background:#faf7ff;color:#592492;cursor:pointer;padding:8px 12px;min-height:44px}
+.buyer-tools button:hover,.buyer-tools button:focus-visible{background:#eee4fc}
+.quote-services h3{font-size:16px}

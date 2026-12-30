@@ -229,7 +229,7 @@ if (example && example[0] === productOptions.get('quote_source') && example[1] =
   fields.quantity.value = choice.value;
   notes.value = example[3];
   function clearExample() {
-    if (notes.value === example[3]) notes.value = '';
+    if (notes.value === example[3] || notes.value.startsWith(example[3] + '\n')) notes.value = notes.value.slice(example[3].length).replace(/^\n/, '');
     choice.remove();
     fields.product.removeEventListener('change', clearExample);
     fields.quantity.removeEventListener('change', clearExample);
@@ -240,3 +240,31 @@ if (example && example[0] === productOptions.get('quote_source') && example[1] =
 }
 refreshSummary();
 if (fields.quantity.value || productOptions.has('inquiry') || productOptions.has('project')) quoteForm.querySelector('details').open = true;
+
+const buyerTools = quoteForm.querySelector('.buyer-tools');
+if (buyerTools) {
+  const feedback = buyerTools.querySelector('[aria-live]');
+  buyerTools.hidden = false;
+  notes.addEventListener('input', () => { feedback.textContent = ''; });
+  buyerTools.addEventListener('click', event => {
+    const button = event.target.closest('button[data-request]');
+    if (!button || notes.disabled) return;
+    const line = button.dataset.request;
+    if (notes.value.includes(line)) {
+      feedback.textContent = 'Already in your message.';
+      return;
+    }
+    const next = notes.value + (notes.value ? '\n' : '') + line;
+    if (next.length > notes.maxLength) {
+      feedback.textContent = 'Shorten your message to add this request.';
+      return;
+    }
+    notes.value = next;
+    notes.dispatchEvent(new Event('input', {bubbles:true}));
+    notes.scrollTop = notes.scrollHeight;
+    if (button.hasAttribute('data-freight')) quoteForm.querySelector('details').open = true;
+    feedback.textContent = button.hasAttribute('data-freight')
+      ? 'Added. Include your quantity and delivery destination below.'
+      : 'Added. You can edit the message above.';
+  });
+}
