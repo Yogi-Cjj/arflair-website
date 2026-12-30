@@ -109,8 +109,11 @@
     const match=quoteSources.find(entry=>entry.quote_source===source)||
       quoteSources.find(entry=>entry.path===referrerPath);
     if(!match)return {};
+    const brief=url.searchParams.get('brief');
+    const expectedBrief={epoxy_collection:'mixed100',silicone_mold_sourcing_guide:'mold20',pigments_sourcing_guide:'mica60'}[match.quote_source];
     return {
       quote_source:match.quote_source,
+      ...(brief && brief===expectedBrief?{quote_example:brief}:{}),
       product_line:match.product_line,
       ...(url.searchParams.get('inquiry')==='sample'?{inquiry_kind:'sample'}:{})
     };

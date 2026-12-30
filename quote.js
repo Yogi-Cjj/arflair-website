@@ -1,4 +1,4 @@
-(()=>{if(document.getElementById('arflair-analytics'))return;const tag=document.createElement('script');tag.id='arflair-analytics';tag.async=true;tag.src='/analytics.js?v=direct1229';document.head.append(tag)})();
+(()=>{if(document.getElementById('arflair-analytics'))return;const tag=document.createElement('script');tag.id='arflair-analytics';tag.async=true;tag.src='/analytics.js?v=brief1230';document.head.append(tag)})();
 const quoteForm=document.querySelector('#quote-request-form');
 
 const fields=quoteForm.elements;
@@ -211,5 +211,32 @@ if (productOptions.get('quote_source') === 'pigments_sourcing_guide') {
 }
 const requestedSize=(productOptions.get('size')||'').trim().slice(0,120);
 if(requestedSize)fields.namedItem("message").value+=(fields.namedItem("message").value?'\n':'')+(productOptions.get('quote_source')==='uv_250g'?'Sample request: ':'Preferred size: ')+requestedSize;
+// Only explicit comparison links may supply an example order.
+const orderExamples = new Map([
+  ['mold20', ['silicone_mold_sourcing_guide', 'Custom Silicone Craft Molds', '20 molds, 6 cavities each',
+    'Please confirm the minimum order for 20 custom trays with six cavities each (120 pieces per pour). Please list tooling, unit price, sample timing and freight separately.']],
+  ['mica60', ['pigments_sourcing_guide', 'Wholesale Craft Pigment Powders', '60 g, compare two options',
+    'Please quote two alternatives separately, each with shipping. Option A is one 20-color chameleon mica set. Option B is two identical 10-color chameleon mica sets. Each option totals 60 g.']],
+  ['mixed100', ['epoxy_collection', 'Epoxy Resin Wholesale', '100 sets, 50 per size',
+    'Please quote 50 one-gallon art coating kits and 50 two-gallon batch casting kits. Confirm the actual fill volume per kit and list each line item and freight separately.']]
+]);
+const example = orderExamples.get(productOptions.get('brief'));
+const notes = fields.namedItem('message');
+if (example && example[0] === productOptions.get('quote_source') && example[1] === fields.product.value &&
+    !fields.quantity.value && !notes.value && !requestedQuantity && !productOptions.has('inquiry') && !productOptions.has('project')) {
+  const choice = new Option(example[2]);
+  fields.quantity.add(choice);
+  fields.quantity.value = choice.value;
+  notes.value = example[3];
+  function clearExample() {
+    if (notes.value === example[3]) notes.value = '';
+    choice.remove();
+    fields.product.removeEventListener('change', clearExample);
+    fields.quantity.removeEventListener('change', clearExample);
+    refreshSummary();
+  }
+  fields.product.addEventListener('change', clearExample);
+  fields.quantity.addEventListener('change', clearExample);
+}
 refreshSummary();
 if (fields.quantity.value || productOptions.has('inquiry') || productOptions.has('project')) quoteForm.querySelector('details').open = true;
