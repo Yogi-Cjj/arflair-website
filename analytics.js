@@ -64,6 +64,9 @@
   document.addEventListener('resin-estimated', event => {
     track('resin_estimate_use', {product_line:'epoxy_resin', estimate_type:event.detail === 'coat' ? 'coating' : 'casting'});
   });
+  document.addEventListener('plaster-print-request', () => {
+    track('plaster_print_request',{product_line:'plaster_casting_powder'});
+  });
   document.addEventListener('plaster-batch-calculated',()=>{
     track('plaster_batch_calculate',{product_line:'plaster_casting_powder'});
   });

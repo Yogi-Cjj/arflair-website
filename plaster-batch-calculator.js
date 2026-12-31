@@ -13,6 +13,47 @@
   const list = results.querySelector('ul');
   const bestOrder = results.querySelector('[data-best-order]');
 
+  const printButton = form.querySelector('#print-plaster-plan');
+  if (printButton) printButton.addEventListener('click', () => {
+    if (results.hidden || !form.reportValidity()) return;
+    const sheet = document.createElement('div');
+    sheet.id = 'batch-printout';
+    const add = (tag, text) => {
+      const node = document.createElement(tag);
+      node.textContent = text;
+      sheet.append(node);
+    };
+    const value = key => form.elements.namedItem(key).value;
+    add('small', 'ArFlair   /   WORKSHOP PLANNING     ·     ' + new Date().toLocaleDateString('en-US'));
+    add('h1', 'Plaster casting batch sheet');
+    add('p', 'Workshop ________________________     Mold ______________________');
+    add('h2', 'Trial and target');
+    add('p', value('powder') + ' g ' + (value('basis') === 'combined' ? 'powder and water combined' : 'dry powder') +
+      ' yielded ' + value('yield') + ' usable pieces. Target for this run is ' + value('target') + ' pieces.');
+    add('p', output.textContent);
+    add('small', 'ArFlair plaster uses 3 parts dry powder to 1 part water by weight. These totals assume the same yield as your trial. Divide the run into pours according to the product instructions.');
+    add('h2', 'Kit options in USD');
+    const withoutLinks = node => {
+      const copy = node.cloneNode(true);
+      copy.querySelectorAll('a').forEach(link => link.remove());
+      return copy.textContent.trim();
+    };
+    add('p', withoutLinks(bestOrder));
+    for (const item of list.children) add('p', withoutLinks(item));
+    add('small', 'Estimates include leftover powder in the purchase cost. Freight, tax, discounts, labor and finishing materials are excluded. Confirm pricing before ordering.');
+    add('h2', 'Actual results');
+    add('p', 'Dry powder ______ g     Water ______ g     Usable pieces ______     Rejects ______');
+    add('p', 'Finish and notes __________________________________________________');
+    add('small', 'Source   ' + document.querySelector('link[rel=canonical]').href + '#plaster-batch-weight');
+    document.body.append(sheet);
+    document.body.classList.add('print-batch');
+    document.dispatchEvent(new Event('plaster-print-request'));
+    try { window.print(); } finally {
+      document.body.classList.remove('print-batch');
+      sheet.remove();
+    }
+  });
+
   function lowestOrder(kgNeeded) {
     // Replacing baseWeight copies of any other size with the same weight
     // in the cheapest per-kg size never raises cost. Only test remainders.
