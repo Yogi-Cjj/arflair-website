@@ -64,6 +64,9 @@
   document.addEventListener('resin-estimated', event => {
     track('resin_estimate_use', {product_line:'epoxy_resin', estimate_type:event.detail === 'coat' ? 'coating' : 'casting'});
   });
+  document.addEventListener('uv-trial-print', () => {
+    track('uv_trial_print_request',{product_line:'uv_resin'});
+  });
   document.addEventListener('mica-print-request', () => {
     track('mica_print_request',{product_line:'resin_pigments'});
   });
