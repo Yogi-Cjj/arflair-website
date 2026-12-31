@@ -5,6 +5,12 @@
   const fill = document.querySelector('#fill-preference');
   const summary = document.querySelector('#pack-summary');
   const subtotal = form.querySelector('output');
+  const prices = new Map();
+  for (const card of document.querySelectorAll('article.product')) {
+    const path = card.querySelector('h3 a')?.getAttribute('href');
+    const price = card.querySelector('.product-card-price strong')?.textContent.trim();
+    if (path && /^\$\d+\.\d{2}$/.test(price)) prices.set(path, Number(price.slice(1).replace('.', '')));
+  }
   function updatePack() {
     const path = interest.selectedOptions[0].dataset.path;
     const coating = path === 'epoxy-resin-1gal-kit.html';
@@ -18,6 +24,12 @@
       size.value = label;
       summary.textContent = 'Across ' + format(n) + ' sets: ' + format(a*n) + ' ' + unit +
         ' of Part A (resin) and ' + format(b*n) + ' ' + unit + ' of Part B (hardener).';
+      const cents = prices.get(path);
+      if (cents && !coating) {
+        const cost = (Math.round(cents / (a+b)) / 100).toFixed(2);
+        summary.textContent += ' Total ' + format((a+b)*n) + ' ' + unit +
+          ' including both parts, about $' + cost + ' per ' + unit + ' before freight and taxes.';
+      }
     }
     if (coating) {
       if (fill.value === 'liters') parts('4 L as pictured (2 L each). Please confirm availability and price.', 2, 2, 'L');
